@@ -1,2 +1,36 @@
-# auto-store
-AUTO STORE - Amazon Italia Affiliate
+# AUTO STORE Italia
+
+Catalogo statico in italiano. Il sito non richiede servizi esterni per la navigazione. Le pagine HTML generate sono versionate. Modificare i dati in `source/catalog.json`, le guide in `source/guides.txt`, i modelli in `build.py` e l’interfaccia in `assets/`.
+
+## Sviluppo
+
+Dalla radice del repository, con Python 3.11 o successivo:
+
+```sh
+python3 build.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Il generatore usa solo la libreria standard. Impostare SITE_URL con la radice HTTPS effettiva, SITE_OWNER e CONTACT_EMAIL con i dati pubblici autorizzati prima di generare una versione destinata alla pubblicazione. Il valore predefinito di SITE_URL è un'ipotesi basata sul percorso GitHub Pages. Il file robots.txt funziona solo alla radice dell'host. Per un sito in una sottocartella inviare direttamente sitemap.xml a Search Console.
+
+## Verifica
+
+```sh
+node --check assets/app.js
+python3 test_site.py
+```
+
+Il test usa Chromium nel PATH e Playwright Python (verificato con 1.62.0). Per i controlli WCAG automatici impostare AXE sul percorso di axe.min.js (verificato con axe-core 4.14.1). Il server di test usa la copia estratta da preview.zip. Lighthouse 13.9.0 può essere eseguito contro il server locale con il profilo mobile o desktop. Nessun test genera clic pubblicitari esterni.
+
+## Catalogo e immagini
+
+Gli ID sono stabili. Le voci con url nullo restano bozze. Prima di attivarne una, completare i campi editoriali, la categoria, almeno una guida collegata e i due WebP (330 e 196 px). Verificare il tag e la destinazione con gli strumenti ufficiali. Per le due URL abbreviate il generatore accetta esclusivamente le stringhe originali. I testi description delle bozze storiche non vengono presentati al pubblico.
+
+Gli originali PNG e JPEG alla radice non hanno una licenza documentata. Non includerli nella distribuzione. Il campo photos conserva la corrispondenza storica senza il duplicato FURNITURE_5.PNG. Le illustrazioni generiche e la scena del lago sono state generate con IA per questo progetto. Il visualizzatore confronta accessori diversi e non offre viste fotografiche del medesimo modello. Per eventuali foto autorizzate verificare anche i diritti di ridimensionamento, le regole di hosting e l’esatta variante. Non copiare materiali dalle pagine Amazon.
+
+## Prima della pubblicazione
+
+1. Verificare operatore, recapito, hosting, finalità, basi giuridiche, tempi di conservazione, destinatari, trasferimenti e obblighi fiscali. Aggiornare i testi legali per la gestione effettiva.
+2. Confermare il sito nell’account Amazon Associates Italia, l’ID autostoreital-21 e la versione vigente delle condizioni. Verificare tutti i prodotti e i due collegamenti abbreviati con gli strumenti ufficiali. Controllare le illustrazioni ed eventuali differenze rispetto alle varianti.
+3. Rigenerare, ripetere i test e revisionare preview.zip. Solo dopo approvazione esplicita distribuire esclusivamente il contenuto di questo archivio, mai l’intero repository. Evitare di pubblicare la radice del branch con GitHub Pages. Nessuna automazione effettua il deploy.
+4. Dopo la pubblicazione verificare HTTPS, canonical, immagini, sitemap e indicizzazione in Search Console. Configurare compressione e cache con rivalidazione se disponibili sull’hosting. Monitorare clic e ordini aggregati in Associates e query in Search Console. Rivedere ogni mese destinazioni, disponibilità, descrizioni e informative. Non effettuare acquisti di prova tramite i propri link.

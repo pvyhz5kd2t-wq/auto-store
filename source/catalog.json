@@ -1,0 +1,417 @@
+[
+  {
+    "id": "supporto-lisen",
+    "category": "Tecnologia",
+    "name": "Supporto magnetico LISEN",
+    "description": "Supporto magnetico per smartphone con rotazione a 360°, design pieghevole e fissaggio a ventosa. Pratico per la navigazione durante i viaggi in auto.",
+    "url": "https://link.amazon/B095SMPBw",
+    "photos": [
+      "IMG_0577.jpeg",
+      "lisen-2.PNG",
+      "lisen-3.PNG",
+      "lisen-4.PNG",
+      "lisen-5.PNG",
+      "lisen-6.PNG"
+    ],
+    "title": "Supporto magnetico LISEN",
+    "summary": "Fissaggio a ventosa e rotazione a 360° per orientare lo smartphone.",
+    "check": "Controlla che la custodia sia adatta al fissaggio magnetico. Cerca una superficie liscia fuori dal campo visivo e dalle zone di apertura degli airbag.",
+    "question": "Quando scegliere una ventosa?",
+    "answer": "Se la griglia di ventilazione non è adatta a una clip, valuta una base a ventosa. Controlla prima se il materiale del cruscotto è ammesso dal produttore."
+  },
+  {
+    "id": "gap-filler",
+    "category": "Organizzazione",
+    "name": "Seggiolino Auto Gap Filler Pad",
+    "description": "Impedisce a chiavi, monete e piccoli oggetti di cadere tra i sedili.",
+    "url": "https://www.amazon.it/dp/B09L11HDWT?tag=autostoreital-21",
+    "photos": [
+      "GAP_01.PNG",
+      "GAP_02.PNG",
+      "GAP_03.PNG",
+      "GAP_04.PNG",
+      "GAP_05.PNG",
+      "GAP_06.PNG"
+    ],
+    "title": "Gap Filler per sedili",
+    "summary": "Un inserto per ridurre lo spazio tra sedile e console centrale.",
+    "check": "Misura la fessura con il sedile nelle diverse posizioni. Lascia liberi il pulsante della cintura e le guide di scorrimento.",
+    "question": "È un seggiolino per bambini?",
+    "answer": "No. Si tratta di un riempitivo per lo spazio accanto al sedile. Se vuoi tenere monete e chiavi a portata di mano, valuta invece un vano chiuso."
+  },
+  {
+    "id": "organizer-athlon",
+    "category": "Organizzazione",
+    "name": "ATHLON TOOLS Organizer per bagagliaio",
+    "description": "Organizza il bagagliaio della tua auto con ATHLON TOOLS! Pratico e pieghevole, con struttura rinforzata, superficie antiscivolo e comode maniglie per il trasporto. Ideale per tenere in ordine accessori, spesa e oggetti di uso quotidiano.",
+    "url": "https://www.amazon.it/dp/B09ZHVSV9V?tag=autostoreital-21",
+    "photos": [
+      "ATHLON_1.PNG",
+      "ATHLON_2.PNG",
+      "ATHLON_3.PNG",
+      "ATHLON_4.PNG",
+      "ATHLON_5.PNG",
+      "ATHLON_6.PNG"
+    ],
+    "title": "Organizer da bagagliaio ATHLON TOOLS",
+    "summary": "Scomparti pieghevoli e maniglie per separare la spesa dagli accessori.",
+    "check": "Misura il piano con il portellone chiuso. Un fondo antiscivolo non sostituisce i sistemi di ancoraggio del carico.",
+    "question": "Meglio un organizer o una rete?",
+    "answer": "Gli scomparti aiutano a separare oggetti piccoli. Per stabilizzare un carico ingombrante valuta una rete omologata per i punti di fissaggio del veicolo."
+  },
+  {
+    "id": "organizer-einesin",
+    "category": "Organizzazione",
+    "name": "Einesin Organizer Sedile Auto con Tavolino",
+    "description": "Rendi ogni viaggio più comodo e organizzato con Einesin! Questo pratico organizer per il retro del sedile è dotato di tavolino pieghevole, tasca trasparente per tablet e scomparti per bevande, giochi e piccoli accessori. Aiuta a proteggere lo schienale da sporco e impronte ed è ideale per i viaggi in famiglia, soprattutto con bambini.",
+    "url": "https://www.amazon.it/dp/B0DDK94RFG?tag=autostoreital-21",
+    "photos": [
+      "EINESIN_1.PNG",
+      "EINESIN_2.PNG",
+      "EINESIN_3.PNG",
+      "EINESIN_4.PNG",
+      "EINESIN_5.PNG",
+      "EINESIN_6.PNG"
+    ],
+    "title": "Organizer da sedile Einesin",
+    "summary": "Tavolino pieghevole e tasche per i piccoli oggetti dei passeggeri.",
+    "check": "Controlla la distanza dalle ginocchia e la posizione delle cinghie. Verifica quando è consentito aprire il tavolino e riponilo prima di partire.",
+    "question": "Posso usarlo con un poggiatesta integrato?",
+    "answer": "Dipende dal passaggio delle cinghie. Prima di ordinare confronta le istruzioni di montaggio con una foto del retro del tuo sedile."
+  },
+  {
+    "id": "portadocumenti-pubblimania",
+    "category": "Organizzazione",
+    "name": "Pubblimania Portadocumenti Auto Moto",
+    "description": "Tieni tutti i documenti della tua auto sempre in ordine con il portadocumenti Pubblimania, realizzato in Italia. Dotato di chiusura a due ante e pratiche tasche interne per libretto di circolazione, patente, assicurazione e altri documenti importanti. Compatto, elegante e comodo da tenere nel vano portaoggetti.",
+    "url": "https://www.amazon.it/dp/B0CL7GZHS1?tag=autostoreital-21",
+    "photos": [
+      "PUBBLIMANIA_1.PNG",
+      "PUBBLIMANIA_2.PNG",
+      "PUBBLIMANIA_3.PNG",
+      "PUBBLIMANIA_4.PNG",
+      "PUBBLIMANIA_5.PNG",
+      "PUBBLIMANIA_6.PNG"
+    ],
+    "title": "Portadocumenti Pubblimania",
+    "summary": "Custodia a due ante per tenere in ordine i documenti dell’auto.",
+    "check": "Confronta il formato interno con il documento più grande senza piegarlo. Evita di lasciare dati personali in vista.",
+    "question": "Come organizzare le tasche?",
+    "answer": "Separa i documenti consultati spesso dai fogli di manutenzione. Verifica che la custodia si chiuda senza forzare anche quando è piena."
+  },
+  {
+    "id": "ganci-uraqt",
+    "category": "Organizzazione",
+    "name": "URAQT Ganci Poggiatesta Auto – Set da 4",
+    "description": "Mantieni la tua auto sempre ordinata con i pratici ganci poggiatesta URAQT! Il set comprende 4 ganci resistenti, ideali per appendere borse della spesa, zaini, borsette e piccoli accessori. Si installano facilmente ai poggiatesta dei sedili anteriori, senza bisogno di attrezzi. Una soluzione semplice e funzionale per evitare che gli oggetti cadano durante il viaggio e sfruttare meglio lo spazio all’interno dell’auto.",
+    "url": "https://www.amazon.it/dp/B0C555GQXZ?tag=autostoreital-21",
+    "photos": [
+      "URAQT_1.PNG",
+      "URAQT_2.PNG",
+      "URAQT_3.PNG",
+      "URAQT_4.PNG",
+      "URAQT_5.PNG",
+      "URAQT_6.PNG"
+    ],
+    "title": "Ganci poggiatesta URAQT",
+    "summary": "Set da quattro ganci per appendere borse leggere al poggiatesta.",
+    "check": "Verifica forma e diametro dei supporti. Evita carichi pesanti e sporgenze davanti ai passeggeri.",
+    "question": "Dove conviene riporre le borse pesanti?",
+    "answer": "Preferisci il bagagliaio e un sistema di fissaggio adeguato. Controlla il limite di carico specifico prima di appendere una borsa."
+  },
+  {
+    "id": "caricatore-belkin",
+    "category": "Tecnologia",
+    "name": "Belkin Caricabatteria Auto USB",
+    "description": "Ricarica comodamente i tuoi dispositivi durante i viaggi con il caricabatteria auto Belkin! Una soluzione pratica per alimentare smartphone e altri dispositivi compatibili mentre sei in auto. Ideale per gli spostamenti quotidiani e i lunghi viaggi. Verifica il tipo di connettore, la potenza e la compatibilità prima dell’acquisto.",
+    "url": "https://www.amazon.it/dp/B08558MGST?tag=autostoreital-21",
+    "photos": [
+      "BELKIN_01.PNG",
+      "BELKIN_02.PNG",
+      "BELKIN_03.PNG",
+      "BELKIN_04.PNG",
+      "BELKIN_05.PNG",
+      "BELKIN_06.PNG"
+    ],
+    "title": "Caricabatteria USB Belkin",
+    "summary": "Un adattatore per alimentare dispositivi compatibili durante il viaggio.",
+    "check": "Verifica la presa del veicolo e la potenza richiesta dal telefono. Controlla anche i connettori alle due estremità del cavo.",
+    "question": "Come scelgo il cavo?",
+    "answer": "Identifica la porta sull’adattatore e quella del dispositivo. Se ti occorre ricarica rapida, verifica che telefono, cavo e caricatore supportino lo stesso protocollo."
+  },
+  {
+    "id": "supporto-mohard",
+    "category": "Tecnologia",
+    "name": "Mohard Supporto Telefono Auto",
+    "description": "Supporto per smartphone da auto con fissaggio alla bocchetta dell’aria, rotazione a 360° e presa stabile. Compatibile con telefoni da 4 a 7 pollici.",
+    "url": "https://link.amazon/B02RqcWYM",
+    "photos": [
+      "mohard.PNG",
+      "mohard-2.PNG",
+      "mohard-3.PNG",
+      "mohard-4.PNG",
+      "mohard-5.PNG",
+      "mohard-6.PNG"
+    ],
+    "title": "Supporto da bocchetta Mohard",
+    "summary": "Un supporto orientabile per fissare lo smartphone alla griglia dell’aria.",
+    "check": "Esamina forma e profondità delle alette. Una bocchetta circolare o fragile potrebbe non essere adatta. Misura il telefono con la custodia.",
+    "question": "È meglio una clip o una ventosa?",
+    "answer": "La clip lascia libero il piano del cruscotto. Se devi orientare spesso le alette dell’aria, valuta un fissaggio separato dalla griglia."
+  },
+  {
+    "id": "kit-furniture-clinic",
+    "category": "Pulizia",
+    "name": "Furniture Clinic Kit Pulizia Interni Auto in Pelle",
+    "description": "Prenditi cura degli interni della tua auto con il kit Furniture Clinic! Questo pratico set comprende un detergente per pelle da 250 ml, un balsamo protettivo da 250 ml e accessori riutilizzabili per l’applicazione. Ideale per pulire, nutrire e proteggere sedili e rivestimenti in pelle, aiutando a mantenerli in buone condizioni nel tempo. Una soluzione completa per la manutenzione degli interni della tua auto.",
+    "url": "https://www.amazon.it/dp/B08W4KSQ53?tag=autostoreital-21",
+    "photos": [
+      "FURNITURE_1.PNG",
+      "FURNITURE_2.PNG",
+      "FURNITURE_3.PNG",
+      "FURNITURE_4.PNG",
+      "FURNITURE_6.PNG"
+    ],
+    "title": "Kit pelle Furniture Clinic",
+    "summary": "Detergente e balsamo per la cura dei rivestimenti in pelle.",
+    "check": "Identifica la finitura del sedile sul manuale dell’auto. Prima di estendere il trattamento, esegui una prova in una zona nascosta.",
+    "question": "Posso usarlo anche sulla similpelle?",
+    "answer": "Non dedurre la compatibilità dal colore o dalla consistenza. Cerca il materiale esplicitamente indicato sull’etichetta del detergente e del balsamo."
+  },
+  {
+    "id": "panni-mr-siga",
+    "category": "Pulizia",
+    "name": "MR.SIGA Panni Microfibra – Set da 12",
+    "description": "Mantieni la tua auto pulita con i panni in microfibra MR.SIGA! Questa confezione comprende 12 panni neri da 32 × 32 cm, morbidi, assorbenti e riutilizzabili. Ideali per la pulizia di cruscotto, vetri, specchietti e altre superfici delicate. Aiutano a rimuovere polvere e sporco senza lasciare pelucchi e possono essere lavati e riutilizzati più volte.",
+    "url": "https://www.amazon.it/dp/B09573GMW6?tag=autostoreital-21&linkCode=ll2&linkId=dd1fd8cb4d258b3a4e9ca76a0ddf95c5",
+    "photos": [
+      "MRSIGA_1.PNG",
+      "MRSIGA_2.PNG",
+      "MRSIGA_3.PNG",
+      "MRSIGA_4.PNG",
+      "MRSIGA_5.PNG",
+      "MRSIGA_6.PNG"
+    ],
+    "title": "Panni in microfibra MR.SIGA",
+    "summary": "Dodici panni da 32 × 32 cm per separare le diverse attività di pulizia.",
+    "check": "Riserva panni diversi a vetri e cruscotto. Non passare sui display un panno usato sui cerchi, anche se sembra pulito.",
+    "question": "Come evitare aloni sui vetri?",
+    "answer": "Dedica ai vetri un panno pulito, privo di residui di cere o balsami. Tieni un secondo panno asciutto per la passata finale."
+  },
+  {
+    "id": "aspirapolvere-severin",
+    "category": "Pulizia",
+    "name": "SEVERIN HV 7144 Aspirapolvere Portatile 3 in 1",
+    "description": "Mantieni gli interni della tua auto puliti con SEVERIN HV 7144! Questo aspirapolvere portatile senza fili è dotato di batteria ricaricabile ed è adatto alla pulizia di polvere, briciole e piccole quantità di liquidi. Pratico per sedili, tappetini e punti difficili da raggiungere. Include accessori per la pulizia e un cavo di ricarica da 12 V per l’auto. Compatto e facile da utilizzare, è un accessorio utile per mantenere l’auto pulita e ordinata.",
+    "url": "https://www.amazon.it/dp/B01HFF6BI2?tag=autostoreital-21",
+    "photos": [
+      "SEVERIN_01.PNG",
+      "SEVERIN_02.PNG",
+      "SEVERIN_03.PNG",
+      "SEVERIN_04.PNG",
+      "SEVERIN_05.PNG",
+      "SEVERIN_06.PNG"
+    ],
+    "title": "Aspirapolvere SEVERIN HV 7144",
+    "summary": "Aspiratore portatile ricaricabile per briciole e polvere nell’abitacolo.",
+    "check": "Confronta autonomia e tempo di ricarica con la durata abituale della pulizia. Per i liquidi segui i limiti e le istruzioni del modello.",
+    "question": "Cosa controllare per pulire tra i sedili?",
+    "answer": "Misura la fessura nel punto più stretto e confrontala con la bocchetta inclusa nella variante scelta. Verifica anche lo spazio per inclinare il corpo motore."
+  },
+  {
+    "id": "spazzola-uraqt",
+    "category": "Pulizia",
+    "name": "URAQT Spazzola per Cerchi Auto in Microfibra",
+    "description": "Prenditi cura dei cerchi della tua auto con la spazzola URAQT in microfibra! Pratica per rimuovere polvere, sporco e residui dalla superficie dei cerchioni. Ideale per la pulizia regolare delle ruote e per raggiungere le zone più difficili. Un accessorio utile per mantenere i cerchi puliti e curati.",
+    "url": "https://www.amazon.it/dp/B09JZM33WK?tag=autostoreital-21",
+    "photos": [
+      "SPAZZOLA_CERCHI_01.PNG",
+      "SPAZZOLA_CERCHI_02.PNG",
+      "SPAZZOLA_CERCHI_03.PNG",
+      "SPAZZOLA_CERCHI_04.PNG",
+      "SPAZZOLA_CERCHI_05.PNG",
+      "SPAZZOLA_CERCHI_06.PNG"
+    ],
+    "title": "Spazzola per cerchi URAQT",
+    "summary": "Una spazzola in microfibra per raggiungere gli spazi tra le razze.",
+    "check": "Misura lo spazio più stretto fra le razze. Verifica la compatibilità con la finitura e sciacqua via la sabbia prima di passare la spazzola.",
+    "question": "Posso usarla anche sulla carrozzeria?",
+    "answer": "È prudente separare gli strumenti. I residui raccolti sulle ruote possono segnare la vernice anche se la fibra è morbida."
+  },
+  {
+    "id": "tappetini-mokka",
+    "category": "Pulizia",
+    "name": "ELEMENT Tappetini Auto 3D per Opel Mokka",
+    "description": "Proteggi gli interni della tua Opel Mokka con i tappetini ELEMENT in gomma TPE 3D. I bordi rialzati aiutano a trattenere acqua, fango e sporco. Facili da pulire, resistenti e pratici per l’uso quotidiano. Verifica la compatibilità con il modello e l’anno della tua auto prima dell’acquisto.",
+    "url": "https://www.amazon.it/dp/B08F5YKF7Y?tag=autostoreital-21",
+    "photos": [
+      "ELEMENT_MOKKA_01.PNG",
+      "ELEMENT_MOKKA_02.PNG",
+      "ELEMENT_MOKKA_03.PNG",
+      "ELEMENT_MOKKA_04.PNG",
+      "ELEMENT_MOKKA_05.PNG",
+      "ELEMENT_MOKKA_06.PNG"
+    ],
+    "title": "Tappetini ELEMENT per Opel Mokka",
+    "summary": "Tappetini sagomati in TPE con bordi rialzati per contenere lo sporco.",
+    "check": "Controlla generazione, anno e attacchi a pavimento. Non sovrapporre tappetini e verifica che i pedali abbiano la corsa libera.",
+    "question": "Basta il nome Opel Mokka per scegliere?",
+    "answer": "No. Versioni e generazioni possono avere sagome diverse. Confronta in particolare il lato guida e le distanze fra gli ancoraggi originali."
+  },
+  {
+    "id": "cuscino-fortem",
+    "category": "Comfort",
+    "name": "FORTEM Cuscino Lombare e Seduta Auto",
+    "description": "Rendi ogni viaggio più confortevole con il set ergonomico FORTEM! Composto da un cuscino per la seduta e un supporto lombare in memory foam, aiuta a migliorare il comfort durante i lunghi tragitti in auto. Il design ergonomico offre un sostegno pratico alla schiena e alla seduta. Ideale anche per l’ufficio e per l’uso quotidiano. Le fodere removibili facilitano la pulizia. Una soluzione comoda e versatile per chi trascorre molte ore seduto.",
+    "url": "https://www.amazon.it/dp/B01N6KTU29?tag=autostoreital-21",
+    "photos": [
+      "FORTEM_AUTO_01.PNG",
+      "FORTEM_AUTO_02.PNG",
+      "FORTEM_AUTO_03.PNG",
+      "FORTEM_AUTO_04.PNG",
+      "FORTEM_AUTO_05.PNG",
+      "FORTEM_AUTO_06.PNG"
+    ],
+    "title": "Cuscino lombare e seduta FORTEM",
+    "summary": "Due elementi in memory foam per adattare l’appoggio sul sedile.",
+    "check": "Lo spessore modifica la posizione di guida. Controlla visibilità, cintura e distanza dai pedali. Verifica le indicazioni del costruttore del veicolo.",
+    "question": "Come capire se serve anche la seduta?",
+    "answer": "Regola prima altezza, inclinazione e distanza del sedile di serie. Se la posizione è già alta, valuta con attenzione lo spessore aggiuntivo."
+  },
+  {
+    "id": "copertura-simpeak",
+    "category": "Comfort",
+    "name": "Simpeak Protezione Parabrezza Auto",
+    "description": "Proteggi il parabrezza della tua auto con la copertura Simpeak! Un accessorio pratico per proteggere il vetro dagli agenti atmosferici e aiutare a ridurre la formazione di ghiaccio durante i mesi freddi. Ideale per chi parcheggia spesso all’aperto. Facile da utilizzare nella vita quotidiana. Prima dell’acquisto, verifica le dimensioni e la compatibilità con la tua auto.",
+    "url": "https://www.amazon.it/dp/B081YQ7PHL?tag=autostoreital-21",
+    "photos": [
+      "SIMPEAK_01.PNG",
+      "SIMPEAK_02.PNG",
+      "SIMPEAK_03.PNG",
+      "SIMPEAK_04.PNG",
+      "SIMPEAK_05.PNG",
+      "SIMPEAK_06.PNG"
+    ],
+    "title": "Copertura parabrezza Simpeak",
+    "summary": "Una copertura esterna per limitare la formazione di ghiaccio in sosta.",
+    "check": "Misura larghezza e altezza del vetro e controlla il fissaggio. Rimuovi la copertura e libera completamente il campo visivo prima di partire.",
+    "question": "Dove riporre la copertura bagnata?",
+    "answer": "Durante il tragitto separala da bagagli e tessuti asciutti. Una volta a destinazione, stendila e lasciala asciugare secondo le istruzioni."
+  },
+  {
+    "id": "parasole-laterali",
+    "category": "Comfort",
+    "name": "Parasole Laterali Auto – Protezione Solare",
+    "description": "Rendi i viaggi in auto più confortevoli con questi pratici parasole laterali! Aiutano a ridurre la luce solare diretta attraverso i finestrini e a creare un ambiente più piacevole per i passeggeri, soprattutto durante le giornate soleggiate. Ideali per gli spostamenti quotidiani e i viaggi in famiglia. Prima dell’acquisto, verifica le dimensioni, il sistema di fissaggio e la compatibilità con i finestrini della tua auto.",
+    "url": "https://www.amazon.it/dp/B01HXY5TH4?tag=autostoreital-21",
+    "photos": [
+      "PARASOLE_01.PNG",
+      "PARASOLE_02.PNG",
+      "PARASOLE_03.PNG",
+      "PARASOLE_04.PNG",
+      "PARASOLE_05.PNG",
+      "PARASOLE_06.PNG"
+    ],
+    "title": "Parasole per finestrini laterali",
+    "summary": "Schermi per attenuare la luce diretta sui sedili dei passeggeri.",
+    "check": "Misura la parte vetrata, soprattutto negli angoli arrotondati. Verifica le regole locali e non ostacolare la visuale del conducente.",
+    "question": "Posso abbassare il finestrino con il parasole montato?",
+    "answer": "Dipende dal tipo di aggancio e dalla posizione della schermatura. Verifica il manuale e rimuovi il parasole in caso di dubbio."
+  },
+  {
+    "id": "idea-17",
+    "category": "Comfort",
+    "name": "Coprisedile auto",
+    "description": "Protezione aggiuntiva del sedile.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-18",
+    "category": "Comfort",
+    "name": "Portabicchieri aggiuntivo",
+    "description": "Bevande più a portata di mano.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-19",
+    "category": "Sicurezza",
+    "name": "Giubbotto riflettente",
+    "description": "Da tenere a bordo secondo le norme.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-20",
+    "category": "Sicurezza",
+    "name": "Triangolo emergenza",
+    "description": "Accessori per le soste di emergenza.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-21",
+    "category": "Sicurezza",
+    "name": "Torcia LED",
+    "description": "Illuminazione utile in emergenza.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-22",
+    "category": "Sicurezza",
+    "name": "Martelletto di emergenza",
+    "description": "Da valutare per il kit di sicurezza.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-23",
+    "category": "Sicurezza",
+    "name": "Manometro pneumatici",
+    "description": "Controlla la pressione delle gomme.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-24",
+    "category": "Viaggio",
+    "name": "Borsa termica auto",
+    "description": "Per snack e bevande durante il viaggio.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-25",
+    "category": "Viaggio",
+    "name": "Supporto tablet poggiatesta",
+    "description": "Intrattenimento per i passeggeri.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-26",
+    "category": "Viaggio",
+    "name": "Coperta da viaggio",
+    "description": "Per le soste e i lunghi tragitti.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-27",
+    "category": "Viaggio",
+    "name": "Borsa porta cavi",
+    "description": "Tieni in ordine i caricabatterie.",
+    "url": null,
+    "photos": []
+  },
+  {
+    "id": "idea-28",
+    "category": "Viaggio",
+    "name": "Organizer documenti viaggio",
+    "description": "Biglietti e documenti in un posto.",
+    "url": null,
+    "photos": []
+  }
+]

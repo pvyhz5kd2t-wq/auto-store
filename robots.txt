@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pvyhz5kd2t-wq.github.io/auto-store/sitemap.xml

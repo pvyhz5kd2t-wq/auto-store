@@ -1,0 +1,193 @@
+"""Build static pages and an allowlisted release archive. Run from the repository root."""
+import json
+import os
+import re
+import zipfile
+from html import escape
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+BASE = os.getenv('SITE_URL', 'https://pvyhz5kd2t-wq.github.io/auto-store/').rstrip('/') + '/'
+assert BASE.startswith('https://') and not re.search(r'[<> "?#]', BASE)
+EMAIL = os.getenv('CONTACT_EMAIL', '')
+assert not EMAIL or re.fullmatch(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]+', EMAIL)
+OWNER = escape(os.getenv('SITE_OWNER', ''))
+items = json.loads(Path('source/catalog.json').read_text())
+products = {p['id']: p for p in items if p['url']}
+assert len(products) == len({p['url'] for p in products.values()}) == sum(bool(p['url']) for p in items)
+for key, p in products.items():
+    link = urlparse(p['url'])
+    assert link.scheme == 'https' and re.fullmatch('[a-z0-9-]+', key)
+    if link.netloc == 'www.amazon.it':
+        assert re.fullmatch('/dp/[A-Z0-9]{10}', link.path)
+        assert parse_qs(link.query)['tag'] == ['autostoreital-21']
+    else:
+        assert p['url'] in ('https://link.amazon/B095SMPBw', 'https://link.amazon/B02RqcWYM')
+
+guides = {}
+for block in Path('source/guides.txt').read_text().strip().split('\n\n'):
+    head, *sections = block.splitlines()
+    slug, title, ids = head.split('|')
+    guides[slug] = (title, ids.split(), [s.split('|') for s in sections])
+
+categories = {
+    'Tecnologia': 'Supporti e alimentazione per lo smartphone in viaggio.',
+    'Organizzazione': 'Soluzioni per tenere in ordine sedili, documenti e bagagliaio.',
+    'Pulizia': 'Accessori per la cura degli interni, dei tappetini e dei cerchi.',
+    'Comfort': 'Idee per la seduta, la protezione dal sole e la sosta invernale.'
+}
+icons = {
+    'Tutti': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    'Tecnologia': 'M13 2 4 14h7l-1 8 10-13h-8z',
+    'Organizzazione':'M3 7l9-4 9 4v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5',
+    'Pulizia':'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6M16 5h6',
+    'Comfort':'M5 3h3l3 11h8q2 0 2 3v1H9Q7 18 6 14zM4 21h16',
+    'heart':'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',
+    'book':'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+    'search':'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+    'out':'M6 18 18 6M6 6h12v12',
+    'info':'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.3',
+}
+def icon(name):
+    return f'<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="{icons[name]}"/></svg>'
+
+files = set()
+pages = []
+def write(path, data):
+    f = Path(path)
+    f.parent.mkdir(exist_ok=True, parents=True)
+    f.write_text(data.strip()+'\n')
+    files.add(path)
+
+links = {'chi-siamo':'Chi siamo', 'contatti':'Contatti', 'privacy':'Privacy e cookie','affiliazione':'Affiliazione','note-legali':'Note legali'}
+notice = 'In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.'
+def page(route, title, desc, body, kind='WebPage', listed=None):
+    root = '../' * route.count('/') or './'
+    canonical = BASE + route
+    pages.append(canonical)
+    label = escape(title+' | AUTO STORE Italia')
+    desc = escape(desc)
+    schema = {'@context':'https://schema.org','@type':kind,'name':title,'url':canonical,'inLanguage':'it'}
+    if listed:
+        schema['mainEntity']={'@type':'ItemList','itemListElement':[
+            {'@type':'ListItem','position':i,'url':BASE+'prodotti/'+k+'/','name':products[k]['title']}
+            for i,k in enumerate(listed,1)]}
+    if kind=='Article':
+        schema.update(headline=title, author={'@type':'Organization','name':'AUTO STORE Italia'},image=BASE+'assets/social.jpg')
+    logo='<a class="logo" href="@/"><img src="@/assets/mark.svg" alt="" width="38" height="36">AUTO STORE <span>Italia</span></a>'
+    nav=''.join(f'<a href="@/{slug}/">{s}</a>' for slug,s in links.items())
+    catnav = ''.join(f'<a href="@/categorie/{cat.lower()}/">{cat}</a>' for cat in categories)
+    header = '' if not route else f'<nav class="crumb" aria-label="Percorso"><a href="@/">Home</a> / {escape(title)}</nav>'
+    write(route+'index.html', f'''<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{label}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}"><link rel="icon" href="@/assets/mark.svg">
+<meta property="og:title" content="{label}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{BASE}assets/social.jpg"><meta property="og:url" content="{canonical}">
+<meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:locale" content="it_IT">
+{'<meta name="robots" content="noindex,follow">' if route=='preferiti/' else ''}
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102343">
+<link rel="stylesheet" href="@/assets/style.css"><script defer src="@/assets/app.js"></script>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
+<body id="top"><a class="skip" href="#main">Vai al contenuto</a>
+<header><div class="wrap bar">{logo}
+<form action="@/" role="search">{icon('search')}<input type="search" name="q" placeholder="Cerca un accessorio…" aria-label="Cerca un accessorio"></form>
+<nav><a href="@/guide/">{icon('book')} Guide</a><a href="@/preferiti/" aria-label="Preferiti">{icon('heart')} <span>Preferiti</span><b id="total" hidden></b></a></nav></div></header>
+<main class="wrap" id="main">{header}{body}</main>
+<footer><div class="wrap"><a class="up" href="#top">Torna su ↑</a>{logo}
+<p>{notice}</p><nav aria-label="Categorie del catalogo">{catnav}</nav><nav aria-label="Informazioni">{nav}</nav><small>© 2026 AUTO STORE Italia</small></div></footer>
+<dialog aria-label="Galleria"><button class="close" aria-label="Chiudi">×</button>
+<img src="@/assets/mark.svg" alt="" width="330" height="330"><p aria-live="polite"></p>
+<div><button aria-label="Precedente">←</button><span></span><button aria-label="Successiva">→</button></div><nav class="thumbs" aria-label="Seleziona illustrazione"></nav></dialog>
+<p id="status" role="status"></p>
+</body></html>'''.replace('@/', root))
+
+def disclosure():
+    return f'<aside>{icon("info")}<span>{notice} <a href="@/affiliazione/">Scopri di più</a></span></aside>'
+
+def amazon(p):
+    return f'<a class="cta" aria-label="Vedi su Amazon, {p["title"]} (link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer sponsored">Vedi su Amazon {icon("out")}</a>'
+
+def media(p, detail=False):
+    variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 330w" sizes="(max-width:540px) 32vw, 205px" """
+    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}loading="lazy" src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {p['title']}"></button>
+<button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
+
+def card(k):
+    p=products[k]
+    return f'''<article class="card" data-id="{k}" data-category="{p['category']}" data-search="{escape(p['name'])}">{media(p)}
+<div class="details"><small>{p['category']}</small><h3><a href="@/prodotti/{k}/">{p['title']}</a></h3>
+<p>{p['summary']}</p>{amazon(p)}<a class="more" href="@/prodotti/{k}/" aria-label="Scopri i dettagli → {p['title']}">Scopri i dettagli →</a></div></article>'''
+
+def grid(ids):
+    return '<div class="grid">'+''.join(map(card,ids))+'</div>'
+
+def catalogue(ids, mode):
+    return f'''<section data-mode="{mode}"><div class="heading"><h2 id="catalogo">Accessori { 'in evidenza' if mode=='home' else 'selezionati' }</h2>
+<span id="count" aria-live="polite">{len(ids)} prodotti</span></div>
+{filters if mode=="home" else ''}{disclosure()}
+<p class="note">Illustrazioni indicative. Verifica foto, variante e disponibilità su Amazon.it.</p>
+{grid(ids)}<div id="empty" hidden><h3>{'Nessun preferito salvato' if mode=='saved' else 'Nessun prodotto trovato'}</h3><a href="@/#catalogo">Mostra tutti i prodotti</a></div>
+<button id="more" hidden>Mostra altri prodotti</button></section>'''
+
+def reading(slugs):
+    return '<div class="reading">'+''.join(f'<a href="@/guide/{s}/">{guides[s][0]} <span>→</span></a>' for s in slugs)+'</div>'
+
+filters='<nav class="filters" aria-label="Categorie">'+''.join(
+    f'<a data-filter="{c}" href="{("#catalogo" if c=="Tutti" else "@/categorie/"+c.lower()+"/")}">{icon(c)}{c}</a>'
+    for c in ['Tutti',*categories])+'</nav>'
+hero='''<section class="hero"><picture><source media="(max-width:650px)" srcset="assets/lago-small.webp"><img src="assets/lago.webp" width="1800" height="693" fetchpriority="high" alt=""></picture>
+<div><small><i></i> AUTO STORE ITALIA</small><h1>Accessori auto per<br>ogni viaggio.</h1>
+<p>Idee pratiche per la tua auto, dalla città alle lunghe distanze.</p></div></section>'''
+order=list(dict.fromkeys(['supporto-lisen','organizer-athlon','aspirapolvere-severin','cuscino-fortem',*products]))
+page('', 'Accessori auto utili per ogni viaggio','Scopri accessori auto per comfort, pulizia e organizzazione. Confronta le soluzioni e verifica prezzi e disponibilità su Amazon.it.',
+     hero+catalogue(order,'home')+'<div class="heading"><h2>Guide per la tua auto</h2><a href="guide/">Tutte le guide →</a></div>'+reading(list(guides)[:4]),'CollectionPage',order)
+page('preferiti/', 'Preferiti','Ritrova gli accessori che hai salvato in questo browser.', '<h1>Preferiti</h1><p>Salvati solo in questo browser.</p><noscript>Attiva JavaScript per filtrare i preferiti.</noscript>'+catalogue(order,'saved'))
+for cat, desc in categories.items():
+    ids=[k for k in products if products[k]['category']==cat]
+    page('categorie/'+cat.lower()+'/',cat+' per auto',desc, f'<h1>{cat} per auto</h1><p>{desc}</p>'+catalogue(ids,'category'),'CollectionPage',ids)
+
+for k,p in products.items():
+    cat=p['category']
+    related=[s for s,g in guides.items() if k in g[1]]
+    alternatives=[j for j in products if j!=k and products[j]['category']==cat][:3]
+    body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
+<div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
+<h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p)}
+<p class="note">Verifica foto, prezzo e disponibilità su Amazon.it.</p></div></section>
+<h2>Domande frequenti</h2><details><summary>{p['question']}</summary><p>{p['answer']}</p></details>
+<details><summary>Dove trovo le condizioni di vendita?</summary><p>Consulta su Amazon.it la variante scelta, il venditore, la consegna e le condizioni di reso prima di ordinare.</p></details>
+<h2>Guide correlate</h2>{reading(related)}<h2>Altre idee per la tua auto</h2>{grid(alternatives)}'''
+    page('prodotti/'+k+'/',p['title'],p['summary']+' Verifica cosa controllare prima di scegliere.',body,'ItemPage')
+
+page('guide/', 'Guide per la tua auto','Consigli per scegliere gli accessori, proteggere gli interni e organizzare i viaggi.', '<h1>Guide per la tua auto</h1>'+reading(guides),'CollectionPage')
+for s,(title,ids,sections) in guides.items():
+    article=''.join(f'<h2>{h}</h2><p>{t}</p>' for h,t in sections)
+    page('guide/'+s+'/',title,sections[0][1].split('. ')[0]+'.',f'<article class="text"><a href="@/guide/">Tutte le guide</a><h1>{title}</h1>{article}</article><h2>Accessori da valutare</h2>'+disclosure()+'<p class="note">Illustrazioni indicative.</p>'+grid(ids),'Article')
+
+contact = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'Recapito in attesa di conferma.'
+owner = OWNER or 'Identità del gestore in attesa di conferma.'
+legal = {
+    'chi-siamo': '''<p>AUTO STORE Italia raccoglie idee per la cura dell’auto e per gli spostamenti quotidiani. Organizziamo la selezione per uso, spazio disponibile e compatibilità.</p><h2>Come lavoriamo</h2><p>Le schede riassumono le informazioni disponibili nel catalogo e propongono controlli pratici prima dell’acquisto. Non sono prove su strada o recensioni di acquirenti. Le illustrazioni generate con IA rappresentano il tipo di accessorio. Per riconoscere il modello esatto consulta la scheda del venditore.</p>''',
+    'affiliazione': f'''<p>{notice}</p><p>I pulsanti “Vedi su Amazon” sono collegamenti commerciali. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Verifica sempre la variante nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
+    'contatti': f'<p>{owner}</p><p>Per correzioni, segnalazioni sui contenuti o richieste relative alla privacy puoi usare il recapito del gestore.</p><p>{contact}</p><p>Per gli ordini rivolgiti al venditore tramite il tuo account Amazon. Non inviare dati di pagamento.</p>',
+    'privacy': f'''<h2>Titolare e contatti</h2><p>{owner} {contact}</p>
+<h2>Navigazione</h2><p>Per consegnare le pagine il servizio di hosting riceve indirizzo IP, URL richiesto e informazioni tecniche del browser. La ricerca avviene localmente nella pagina principale. Le ricerche inviate dalle altre pagine possono comparire nell’URL e nei log del servizio. Evita dati personali.</p>
+<h2>Preferiti e cookie</h2><p>Il sito non installa cookie pubblicitari o di analisi. Quando salvi un preferito, gli identificatori degli accessori sono memorizzati nel browser tramite localStorage per mostrarti la selezione richiesta. Puoi rimuoverli con il cuore o cancellando i dati del sito. Rimangono finché non li rimuovi o il browser li elimina.</p>
+<h2>Link commerciali</h2><p>Quando apri un collegamento Amazon, il sito esterno riceve la richiesta con i parametri di affiliazione e applica la propria informativa privacy.</p>
+<h2>Diritti</h2><p>Puoi contattare il titolare per esercitare i diritti previsti dal GDPR, inclusi accesso, rettifica, cancellazione, limitazione, opposizione e portabilità ove applicabili. Puoi proporre reclamo al Garante per la protezione dei dati personali.</p>''',
+    'note-legali':f'<p>{owner} {contact}</p><p>AUTO STORE Italia è un sito editoriale indipendente. I marchi citati appartengono ai rispettivi titolari. Le indicazioni generali non sostituiscono il manuale del veicolo o le istruzioni del produttore. Per installazione, uso e sicurezza verifica la documentazione della variante acquistata.</p>'
+}
+for slug,label in links.items():
+    page(slug+'/', label, label+' di AUTO STORE Italia. Informazioni sul sito e sulla selezione degli accessori.',f'<article class="text"><h1>{label}</h1>{legal[slug]}</article>')
+write('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+      ''.join(f'<url><loc>{escape(url)}</loc></url>\n' for url in pages if url!=BASE+'preferiti/')+'</urlset>')
+files.update('assets/'+name for name in ['app.js','style.css','mark.svg','lago.webp','lago-small.webp','social.jpg']+[k+'.webp' for k in products]+[k+'-small.webp' for k in products])
+with zipfile.ZipFile('preview.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for filename in sorted(files):
+        z.write(filename)
+print(len(pages),'pages, preview.zip for review only.', BASE)
+if not OWNER or not EMAIL:
+    print('Missing SITE_OWNER or CONTACT_EMAIL. Do not publish.')
