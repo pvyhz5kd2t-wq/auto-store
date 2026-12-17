@@ -159,3 +159,6 @@ h3{font-size:17px;margin:3px 0 7px}
 .thumbs [aria-current=true]{border:2px solid var(--blue)}
 .thumbs:has(> :only-child){display:none}
 @media(max-width:540px){dialog{padding:26px 15px}dialog>img{height:220px}}
+.cta.editorial{background:#eaf1ff;color:#1746af}
+.cta.editorial:hover{background:#d6e4ff}
+.text a,.text p{overflow-wrap:anywhere}

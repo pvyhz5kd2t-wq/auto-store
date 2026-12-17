@@ -65,3 +65,11 @@ Dopo `python3 build.py`, esegui `python3 preview_offline.py /tmp/Auto-Store.html
 - Le schede di sicurezza non certificano conformità o idoneità. Confermare in particolare il giubbotto e il martelletto, i cui URL mobili non contengono il nome commerciale.
 - Il pacchetto di revisione non contiene i materiali fotografici originali. Le immagini generiche in WebP sono illustrative, non fotografie dei modelli.
 - Per le pagine legali completare i dati pubblici del gestore e le condizioni effettive del fornitore di hosting prima di pubblicare. La build di revisione mostra esplicitamente le informazioni non confermate.
+
+## Revisione commerciale
+
+Le schede con review_guide restano consultabili e aprono un approfondimento al posto di Amazon. I link originali sono conservati solo nel catalogo sorgente. Per riattivare una scheda, controllare modello, variante e uso previsto, registrare la URL SiteStripe verificata e l’ASIN, eliminare review_guide e rieseguire build e test. Il collegamento breve da solo non conferma il tag. Non automatizzare clic sui link commerciali.
+
+Prima della pubblicazione definire SITE_URL, SITE_OWNER, CONTACT_EMAIL, BUSINESS_DETAILS (dati pubblici applicabili) e HOST_PRIVACY (fornitori, log, conservazione, destinatari e trasferimenti). Non inserire dati riservati. Rivedere le pagine legali generate e i testi sul trattamento dei dati. Distribuire soltanto i file di preview.zip dopo approvazione, mai la radice del repository o il documento offline.
+
+La CSP nel documento protegge le pagine statiche. Se il provider permette di configurare intestazioni, impostare anche Content-Security-Policy: frame-ancestors 'none', X-Content-Type-Options: nosniff e Permissions-Policy: camera=(), microphone=(), geolocation=(). Verificare le intestazioni sull'host effettivo. Su GitHub Pages in sottocartella usare la sitemap assoluta in Search Console; robots.txt opera soltanto dalla radice del dominio.

@@ -21,10 +21,14 @@ def check_site(root):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet,directory=root))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}/'
-    links = {p['url'] for p in json.loads(Path('source/catalog.json').read_text()) if p['url']}
+    data = json.loads(Path('source/catalog.json').read_text())
+    links = {p['url'] for p in data if not p.get('review_guide')}
+    held = {p['url'] for p in data if p.get('review_guide')}
+    assert len(links) + len(held) == 28
+    assert len(pages := list(root.rglob('index.html'))) == 55
     seen = set()
     errors = []
-    pages = sorted(root.rglob('index.html'))
+    pages.sort()
     sitemap = {n.text for n in ElementTree.parse(root/'sitemap.xml').iter() if n.tag.endswith('}loc')}
     assert len(sitemap)==len(pages)-1
     sizes = [320,375,390,430,768,1366]
@@ -34,15 +38,30 @@ def check_site(root):
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
         p.on('request',lambda r:errors.append(r.url) if not r.url.startswith(base) else None)
+        p.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
         titles=set()
+        descriptions=set()
+        canonicals=set()
         for path in pages:
             url = urljoin(base,str(path.parent.relative_to(root))+'/')
             p.goto(url)
             assert p.title() not in titles
             titles.add(p.title())
             assert p.locator('h1').count()==1
-            assert p.locator('meta[name=description]').get_attribute('content')
+            desc=p.locator('meta[name=description]').get_attribute('content')
+            assert desc and desc not in descriptions and len(desc)<=160, (url,desc)
+            descriptions.add(desc)
+            assert p.locator('meta[name=referrer]').get_attribute('content')=='no-referrer'
+            policy=p.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute('content')
+            assert "default-src 'none'" in policy and 'unsafe-inline' not in policy
+            assert not p.locator('a[target=_blank]:not([rel~=noopener]), a[target=_blank]:not([rel~=noreferrer])').count()
+            assert not any(address in p.content().replace('&amp;', '&') for address in held)
+            assert not p.locator('script:not([src]):not([type="application/ld+json"])').count()
             canonical=p.locator('link[rel=canonical]').get_attribute('href')
+            assert canonical not in canonicals
+            canonicals.add(canonical)
+            assert p.locator('meta[property="og:url"]').get_attribute('content')==canonical
+            assert p.locator('meta[name=robots][content*=noindex]').count()==int('/preferiti/' in url)
             if '/preferiti/' not in url:
                 assert canonical in sitemap
             json.loads(p.locator('script[type="application/ld+json"]').text_content())
@@ -59,13 +78,28 @@ def check_site(root):
                 p.set_viewport_size(dict(width=size,height=844))
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (url,size)
             if os.getenv('AXE'):
-                p.add_script_tag(path=os.environ['AXE'])
+                p.evaluate('() => { ' + Path(os.environ['AXE']).read_text() + '\n}')
                 problems=p.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target])""")
                 if problems: errors.append((url,problems))
         assert seen==links
+        assert sitemap=={c for c in canonicals if not c.endswith('/preferiti/')}
         print(len(pages),'pages,',len(pages)*len(sizes),'layouts,',len(links),'URLs')
         p.set_viewport_size(dict(width=390,height=844))
         p.goto(base)
+        assert p.evaluate("async()=> (await fetch('robots.txt')).ok")
+        p.fill('input','<b>prova</b>')
+        assert p.is_visible('#empty') and p.locator('.grid b').count()==0
+        p.fill('input','')
+        for item in data:
+            p.fill('input',item['asin'] or item['title'])
+            card = p.locator('.card:visible')
+            assert card.count()==1 and card.get_attribute('data-id')==item['id']
+            dest=card.locator('a.cta').get_attribute('href')
+            if item.get('review_guide'):
+                assert dest == './prodotti/'+item['id']+'/'
+            else:
+                assert dest == item['url']
+        p.fill('input','')
         assert p.locator('.cta').first.bounding_box()['y']+46<844
         for i,n in enumerate([8,3,5,5,5,5,5]):
             p.locator('[data-filter]').nth(i).click()

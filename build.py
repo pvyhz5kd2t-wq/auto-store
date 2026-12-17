@@ -8,10 +8,14 @@ from pathlib import Path
 from affiliate import validate
 
 BASE = os.getenv('SITE_URL', 'https://pvyhz5kd2t-wq.github.io/auto-store/').rstrip('/') + '/'
-assert BASE.startswith('https://') and not re.search(r'[<> "?#]', BASE)
+if not re.fullmatch(r'https://(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?:/[a-zA-Z0-9_-]+)*/', BASE):
+    raise ValueError('SITE_URL non valido')
 EMAIL = os.getenv('CONTACT_EMAIL', '')
 assert not EMAIL or re.fullmatch(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]+', EMAIL)
-OWNER = escape(os.getenv('SITE_OWNER', ''))
+OWNER = escape(os.getenv('SITE_OWNER', '').strip())
+BUSINESS = escape(os.getenv('BUSINESS_DETAILS', '').strip())
+HOST_INFO = escape(os.getenv('HOST_PRIVACY', '').strip())
+
 items = json.loads(Path('source/catalog.json').read_text())
 validate(items)
 products = {p['id']: p for p in items if p['url']}
@@ -87,6 +91,8 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
     write(route+'index.html', f'''<!doctype html>
 <html lang="it"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'">
 <title>{label}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="@/assets/mark.svg">
 <meta property="og:title" content="{label}"><meta property="og:description" content="{desc}">
@@ -112,19 +118,28 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 def disclosure():
     return f'<aside>{icon("info")}<span>{notice} <a href="@/affiliazione/">Scopri di più</a></span></aside>'
 
-def amazon(p):
+def amazon(p, detail=False):
+    guide = p.get('review_guide')
+    if guide:
+        if guide not in guides:
+            raise ValueError(guide)
+        if detail:
+            return f'<a class="cta editorial" href="@/guide/{guide}/">Leggi la guida →</a>'
+        return f'<a class="cta editorial" href="@/prodotti/{p["id"]}/">Cosa verificare →</a>'
     return f'<a class="cta" aria-label="Vedi su Amazon, {p["title"]} (link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer sponsored">Vedi su Amazon {icon("out")}</a>'
 
 def media(p, detail=False):
+    priority = 'loading="eager" fetchpriority="high"' if detail else 'loading="lazy"'
     variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 330w" sizes="(max-width:540px) 32vw, 205px" """
-    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}loading="lazy" src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {p['title']}"></button>
+    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {p['title']}"></button>
 <button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
 
 def card(k):
     p=products[k]
+    more = '' if p.get('review_guide') else f'<a class="more" href="@/prodotti/{k}/" aria-label="Scopri i dettagli → {p["title"]}">Scopri i dettagli →</a>'
     return f'''<article class="card" data-id="{k}" data-category="{p['category']}" data-search="{escape(p['name'])} {p['asin'] or ''}">{media(p)}
 <div class="details"><small>{p['category']}</small><h3><a href="@/prodotti/{k}/">{p['title']}</a></h3>
-<p>{p['summary']}</p>{amazon(p)}<a class="more" href="@/prodotti/{k}/" aria-label="Scopri i dettagli → {p['title']}">Scopri i dettagli →</a></div></article>'''
+<p>{p['summary']}</p>{amazon(p)}{more}</div></article>'''
 
 def grid(ids):
     return '<div class="grid">'+''.join(map(card,ids))+'</div>'
@@ -146,7 +161,8 @@ filters='<nav class="filters" aria-label="Categorie">'+''.join(
 hero='''<section class="hero"><picture><source media="(max-width:650px)" srcset="assets/lago-small.webp"><img src="assets/lago.webp" width="1800" height="693" fetchpriority="high" alt=""></picture>
 <div><small><i></i> AUTO STORE ITALIA</small><h1>Accessori auto per<br>ogni viaggio.</h1>
 <p>Idee pratiche per la tua auto, dalla città alle lunghe distanze.</p></div></section>'''
-order=list(dict.fromkeys(['supporto-lisen','organizer-athlon','aspirapolvere-severin','cuscino-fortem',*products]))
+order=list(dict.fromkeys(['organizer-athlon','aspirapolvere-severin','cuscino-fortem','caricatore-belkin',*products]))
+order.sort(key=lambda k: bool(products[k].get('review_guide')))
 page('', 'Accessori auto utili per ogni viaggio','Accessori per comfort, pulizia, organizzazione, tecnologia, sicurezza e viaggio. Confronta le soluzioni e verifica prezzi e disponibilità su Amazon.it.',
      hero+catalogue(order,'home')+'<div class="heading"><h2>Guide per la tua auto</h2><a href="guide/">Tutte le guide →</a></div>'+reading(list(guides)[:4]),'CollectionPage',order)
 page('preferiti/', 'Preferiti','Ritrova gli accessori che hai salvato in questo browser.', '<h1>Preferiti</h1><p>Salvati solo in questo browser.</p><noscript>Attiva JavaScript per filtrare i preferiti.</noscript>'+catalogue(order,'saved'))
@@ -158,10 +174,12 @@ for k,p in products.items():
     cat=p['category']
     related=[s for s,g in guides.items() if k in g[1]]
     alternatives=[j for j in products if j!=k and products[j]['category']==cat][:3]
+    note = ('Scheda informativa. Il collegamento commerciale è sospeso in attesa di verifica.'
+            if p.get('review_guide') else 'Controlla foto, prezzo e disponibilità su Amazon.it. ASIN '+p['asin'])
     body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
 <div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
-<h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p)}
-<p class="note">Controlla foto, prezzo e disponibilità su Amazon.it. {("ASIN " + p["asin"]) if p["asin"] else ""}</p></div></section>
+<h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p,True)}
+<p class="note">{note}</p></div></section>
 <h2>Domande frequenti</h2><details><summary>{p['question']}</summary><p>{p['answer']}</p></details>
 <details><summary>Dove trovo le condizioni di vendita?</summary><p>Consulta su Amazon.it la variante scelta, il venditore, la consegna e le condizioni di reso prima di ordinare.</p></details>
 <h2>Guide correlate</h2>{reading(related)}<h2>Altre idee per la tua auto</h2>{grid(alternatives)}'''
@@ -190,6 +208,10 @@ legal = {
 <h2>Diritti</h2><p>Puoi contattare il titolare per esercitare i diritti previsti dal GDPR, inclusi accesso, rettifica, cancellazione, limitazione, opposizione e portabilità ove applicabili. Puoi proporre reclamo al Garante per la protezione dei dati personali.</p>''',
     'note-legali':f'<p>{owner} {contact}</p><p>AUTO STORE Italia è un sito editoriale indipendente. I marchi citati appartengono ai rispettivi titolari. Questo sito non gestisce pagamenti, spedizioni o resi. Per accessori di sicurezza, la presenza nel catalogo non attesta omologazione, conformità o idoneità per una specifica vettura. Le indicazioni generali non sostituiscono il manuale del veicolo o le istruzioni del produttore. Per installazione, uso e sicurezza verifica la documentazione della variante acquistata.</p>'
 }
+if BUSINESS:
+    legal['note-legali'] += f'<h2>Dati del gestore</h2><p>{BUSINESS}</p>'
+if HOST_INFO:
+    legal['privacy'] += f'<h2>Hosting, destinatari e conservazione</h2><p>{HOST_INFO}</p>'
 for slug,label in links.items():
     page(slug+'/', label, label+' di AUTO STORE Italia. Informazioni sul sito e sulla selezione degli accessori.',f'<article class="text"><h1>{label}</h1>{legal[slug]}</article>')
 write('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml')
@@ -200,5 +222,7 @@ with zipfile.ZipFile('preview.zip','w',zipfile.ZIP_DEFLATED) as z:
     for filename in sorted(files):
         z.write(filename)
 print(len(pages),'pages, preview.zip for review only.', BASE)
+if not HOST_INFO:
+    print("Missing HOST_PRIVACY. Complete hosting information before publication.")
 if not OWNER or not EMAIL:
     print('Missing SITE_OWNER or CONTACT_EMAIL. Do not publish.')

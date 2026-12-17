@@ -18,7 +18,8 @@
     "check": "Controlla che la custodia sia adatta al fissaggio magnetico. Cerca una superficie liscia fuori dal campo visivo e dalle zone di apertura degli airbag.",
     "question": "Quando scegliere una ventosa?",
     "answer": "Se la griglia di ventilazione non è adatta a una clip, valuta una base a ventosa. Controlla prima se il materiale del cruscotto è ammesso dal produttore.",
-    "asin": null
+    "asin": null,
+    "review_guide": "supporto-smartphone"
   },
   {
     "id": "gap-filler",
@@ -165,7 +166,8 @@
     "check": "Esamina forma e profondità delle alette. Una bocchetta circolare o fragile potrebbe non essere adatta. Misura il telefono con la custodia.",
     "question": "È meglio una clip o una ventosa?",
     "answer": "La clip lascia libero il piano del cruscotto. Se devi orientare spesso le alette dell’aria, valuta un fissaggio separato dalla griglia.",
-    "asin": null
+    "asin": null,
+    "review_guide": "supporto-smartphone"
   },
   {
     "id": "kit-furniture-clinic",
@@ -358,11 +360,12 @@
     "photos": [],
     "title": "Portabicchieri aggiuntivo",
     "asin": "B0FFBHKLP6",
-    "summary": "Un supporto per bottiglie da valutare per le soste. L’uso in auto non è confermato.",
-    "question": "È adatto al montaggio in auto?",
-    "answer": "Il collegamento cita anche letti a castello e dormitori. Non montarlo in auto senza indicazioni esplicite del produttore per questo impiego.",
-    "check": "Verifica anzitutto la destinazione d’uso e il tipo di aggancio. Per l’abitacolo scegli un modello previsto per il veicolo, che resti stabile e non ostacoli i comandi.",
-    "guide_topic": "Portabicchieri aggiuntivo"
+    "summary": "Portabicchieri con fissaggio da verificare. La compatibilità con l’auto non è confermata.",
+    "question": "Che cosa controllare in un modello per auto?",
+    "answer": "Misura il vano e il diametro della bottiglia. Verifica che il supporto non ostacoli i comandi, la visuale o l’apertura degli airbag.",
+    "check": "Il collegamento ricevuto cita letti a castello e dormitori. Evita di installare questo accessorio nell’abitacolo senza indicazioni esplicite del produttore per il tuo veicolo.",
+    "guide_topic": "Portabicchieri aggiuntivo",
+    "review_guide": "comfort-abitacolo"
   },
   {
     "id": "giubbotto-alta-visibilita",
