@@ -5,7 +5,7 @@ import re
 import zipfile
 from html import escape
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
+from affiliate import validate
 
 BASE = os.getenv('SITE_URL', 'https://pvyhz5kd2t-wq.github.io/auto-store/').rstrip('/') + '/'
 assert BASE.startswith('https://') and not re.search(r'[<> "?#]', BASE)
@@ -13,22 +13,24 @@ EMAIL = os.getenv('CONTACT_EMAIL', '')
 assert not EMAIL or re.fullmatch(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]+', EMAIL)
 OWNER = escape(os.getenv('SITE_OWNER', ''))
 items = json.loads(Path('source/catalog.json').read_text())
+validate(items)
 products = {p['id']: p for p in items if p['url']}
-assert len(products) == len({p['url'] for p in products.values()}) == sum(bool(p['url']) for p in items)
-for key, p in products.items():
-    link = urlparse(p['url'])
-    assert link.scheme == 'https' and re.fullmatch('[a-z0-9-]+', key)
-    if link.netloc == 'www.amazon.it':
-        assert re.fullmatch('/dp/[A-Z0-9]{10}', link.path)
-        assert parse_qs(link.query)['tag'] == ['autostoreital-21']
-    else:
-        assert p['url'] in ('https://link.amazon/B095SMPBw', 'https://link.amazon/B02RqcWYM')
-
 guides = {}
 for block in Path('source/guides.txt').read_text().strip().split('\n\n'):
     head, *sections = block.splitlines()
     slug, title, ids = head.split('|')
     guides[slug] = (title, ids.split(), [s.split('|') for s in sections])
+
+# General buying advice is independent of commercial listings.
+for group, slug, title in [
+    ('Comfort', 'comfort-abitacolo', 'Coprisedile e portabicchieri, come prendere le misure'),
+    ('Sicurezza', 'dotazioni-emergenza', 'Dotazioni di emergenza in auto, cosa verificare'),
+    ('Viaggio', 'accessori-da-viaggio', 'Organizzare una partenza con bagagli e tablet'),
+]:
+    topics = [(p['title'],p['description']) for p in items
+              if not p['url'] and p['category']==group]
+    if topics:
+        guides[slug] = (title, [], topics)
 
 categories = {
     'Tecnologia': 'Supporti e alimentazione per lo smartphone in viaggio.',
@@ -116,7 +118,7 @@ def media(p, detail=False):
 
 def card(k):
     p=products[k]
-    return f'''<article class="card" data-id="{k}" data-category="{p['category']}" data-search="{escape(p['name'])}">{media(p)}
+    return f'''<article class="card" data-id="{k}" data-category="{p['category']}" data-search="{escape(p['name'])} {p['asin'] or ''}">{media(p)}
 <div class="details"><small>{p['category']}</small><h3><a href="@/prodotti/{k}/">{p['title']}</a></h3>
 <p>{p['summary']}</p>{amazon(p)}<a class="more" href="@/prodotti/{k}/" aria-label="Scopri i dettagli → {p['title']}">Scopri i dettagli →</a></div></article>'''
 
@@ -155,22 +157,26 @@ for k,p in products.items():
     body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
 <div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
 <h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p)}
-<p class="note">Verifica foto, prezzo e disponibilità su Amazon.it.</p></div></section>
+<p class="note">Verifica foto, prezzo e disponibilità su Amazon.it. {("ASIN " + p["asin"]) if p["asin"] else ""}</p></div></section>
 <h2>Domande frequenti</h2><details><summary>{p['question']}</summary><p>{p['answer']}</p></details>
 <details><summary>Dove trovo le condizioni di vendita?</summary><p>Consulta su Amazon.it la variante scelta, il venditore, la consegna e le condizioni di reso prima di ordinare.</p></details>
 <h2>Guide correlate</h2>{reading(related)}<h2>Altre idee per la tua auto</h2>{grid(alternatives)}'''
-    page('prodotti/'+k+'/',p['title'],p['summary']+' Verifica cosa controllare prima di scegliere.',body,'ItemPage')
+    page('prodotti/'+k+'/',p['title'],p['summary']+' Consulta i consigli per la scelta.',body,'ItemPage')
 
 page('guide/', 'Guide per la tua auto','Consigli per scegliere gli accessori, proteggere gli interni e organizzare i viaggi.', '<h1>Guide per la tua auto</h1>'+reading(guides),'CollectionPage')
 for s,(title,ids,sections) in guides.items():
     article=''.join(f'<h2>{h}</h2><p>{t}</p>' for h,t in sections)
+    if not ids:
+        article += '<h2>Continua a leggere</h2>'+reading(['lungo-viaggio','bagagliaio'])
+        page('guide/'+s+'/',title,sections[0][1].split('. ')[0]+'.',f'<article class="text"><a href="@/guide/">Tutte le guide</a><h1>{title}</h1>{article}</article>','Article')
+        continue
     page('guide/'+s+'/',title,sections[0][1].split('. ')[0]+'.',f'<article class="text"><a href="@/guide/">Tutte le guide</a><h1>{title}</h1>{article}</article><h2>Accessori da valutare</h2>'+disclosure()+'<p class="note">Illustrazioni indicative.</p>'+grid(ids),'Article')
 
 contact = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'Recapito in attesa di conferma.'
 owner = OWNER or 'Identità del gestore in attesa di conferma.'
 legal = {
     'chi-siamo': '''<p>AUTO STORE Italia raccoglie idee per la cura dell’auto e per gli spostamenti quotidiani. Organizziamo la selezione per uso, spazio disponibile e compatibilità.</p><h2>Come lavoriamo</h2><p>Le schede riassumono le informazioni disponibili nel catalogo e propongono controlli pratici prima dell’acquisto. Non sono prove su strada o recensioni di acquirenti. Le illustrazioni generate con IA rappresentano il tipo di accessorio. Per riconoscere il modello esatto consulta la scheda del venditore.</p>''',
-    'affiliazione': f'''<p>{notice}</p><p>I pulsanti “Vedi su Amazon” sono collegamenti commerciali. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Verifica sempre la variante nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
+    'affiliazione': f'''<p>{notice}</p><p>I pulsanti “Vedi su Amazon” sono link di affiliazione e aprono Amazon in una nuova scheda. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Verifica sempre la variante nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Le immagini sono illustrazioni indicative generate con IA. Controlla le fotografie del modello sulla pagina Amazon prima di acquistare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
     'contatti': f'<p>{owner}</p><p>Per correzioni, segnalazioni sui contenuti o richieste relative alla privacy puoi usare il recapito del gestore.</p><p>{contact}</p><p>Per gli ordini rivolgiti al venditore tramite il tuo account Amazon. Non inviare dati di pagamento.</p>',
     'privacy': f'''<h2>Titolare e contatti</h2><p>{owner} {contact}</p>
 <h2>Navigazione</h2><p>Per consegnare le pagine il servizio di hosting riceve indirizzo IP, URL richiesto e informazioni tecniche del browser. La ricerca avviene localmente nella pagina principale. Le ricerche inviate dalle altre pagine possono comparire nell’URL e nei log del servizio. Evita dati personali.</p>

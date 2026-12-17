@@ -34,3 +34,11 @@ Gli originali PNG e JPEG alla radice non hanno una licenza documentata. Non incl
 2. Confermare il sito nell’account Amazon Associates Italia, l’ID autostoreital-21 e la versione vigente delle condizioni. Verificare tutti i prodotti e i due collegamenti abbreviati con gli strumenti ufficiali. Controllare le illustrazioni ed eventuali differenze rispetto alle varianti.
 3. Rigenerare, ripetere i test e revisionare preview.zip. Solo dopo approvazione esplicita distribuire esclusivamente il contenuto di questo archivio, mai l’intero repository. Evitare di pubblicare la radice del branch con GitHub Pages. Nessuna automazione effettua il deploy.
 4. Dopo la pubblicazione verificare HTTPS, canonical, immagini, sitemap e indicizzazione in Search Console. Configurare compressione e cache con rivalidazione se disponibili sull’hosting. Monitorare clic e ordini aggregati in Associates e query in Search Console. Rivedere ogni mese destinazioni, disponibilità, descrizioni e informative. Non effettuare acquisti di prova tramite i propri link.
+
+## Origine degli ASIN e stato della verifica
+
+Il Tracking ID confermato dal titolare è `autostoreital-21`. Il modulo `affiliate.py` genera il formato diretto da un ASIN e verifica URL, parametri, duplicati e corrispondenza con il catalogo. Eseguire `python3 -m unittest test_affiliate` prima della build. I quattordici ASIN iniziali sono estratti esclusivamente dalle URL storiche. I codici di link.amazon non sono ASIN. Il codice di esempio del proprietario serve esclusivamente per il test di formato.
+
+Prima di associare un nuovo articolo, confermare su Amazon.it titolo, variante, ASIN e destinazione e registrare la fonte. Inserire l’ASIN confermato in asin e l’URL generata da affiliate_url(asin) in url. Conservare i parametri ufficiali di eventuali link esistenti. Il controllo locale non certifica disponibilità, diritti sulle foto o attribuzione delle commissioni. Non usare URL di ricerca come se fossero schede di prodotti.
+
+Le dodici voci senza URL forniscono consigli generali a tre guide. Quando si attiva una voce, verificare che esistano la categoria, gli asset e almeno un collegamento da una guida. Aggiornare i test sui conteggi e generare da zero l’archivio per escludere eventuali pagine obsolete.

@@ -14,15 +14,16 @@
       "lisen-6.PNG"
     ],
     "title": "Supporto magnetico LISEN",
-    "summary": "Fissaggio a ventosa e rotazione a 360° per orientare lo smartphone.",
+    "summary": "Orienta lo smartphone verso il posto di guida con una base a ventosa e una testa magnetica regolabile.",
     "check": "Controlla che la custodia sia adatta al fissaggio magnetico. Cerca una superficie liscia fuori dal campo visivo e dalle zone di apertura degli airbag.",
     "question": "Quando scegliere una ventosa?",
-    "answer": "Se la griglia di ventilazione non è adatta a una clip, valuta una base a ventosa. Controlla prima se il materiale del cruscotto è ammesso dal produttore."
+    "answer": "Se la griglia di ventilazione non è adatta a una clip, valuta una base a ventosa. Controlla prima se il materiale del cruscotto è ammesso dal produttore.",
+    "asin": null
   },
   {
     "id": "gap-filler",
     "category": "Organizzazione",
-    "name": "Seggiolino Auto Gap Filler Pad",
+    "name": "Riempitivo tra sedile e console (Gap Filler)",
     "description": "Impedisce a chiavi, monete e piccoli oggetti di cadere tra i sedili.",
     "url": "https://www.amazon.it/dp/B09L11HDWT?tag=autostoreital-21",
     "photos": [
@@ -33,11 +34,12 @@
       "GAP_05.PNG",
       "GAP_06.PNG"
     ],
-    "title": "Gap Filler per sedili",
-    "summary": "Un inserto per ridurre lo spazio tra sedile e console centrale.",
+    "title": "Riempitivo tra sedile e console (Gap Filler)",
+    "summary": "Riduci lo spazio tra sedile e console in cui possono scivolare chiavi e monete.",
     "check": "Misura la fessura con il sedile nelle diverse posizioni. Lascia liberi il pulsante della cintura e le guide di scorrimento.",
     "question": "È un seggiolino per bambini?",
-    "answer": "No. Si tratta di un riempitivo per lo spazio accanto al sedile. Se vuoi tenere monete e chiavi a portata di mano, valuta invece un vano chiuso."
+    "answer": "No. Si tratta di un riempitivo per lo spazio accanto al sedile. Se vuoi tenere monete e chiavi a portata di mano, valuta invece un vano chiuso.",
+    "asin": "B09L11HDWT"
   },
   {
     "id": "organizer-athlon",
@@ -54,10 +56,11 @@
       "ATHLON_6.PNG"
     ],
     "title": "Organizer da bagagliaio ATHLON TOOLS",
-    "summary": "Scomparti pieghevoli e maniglie per separare la spesa dagli accessori.",
+    "summary": "Separa le borse della spesa dagli attrezzi e ripiega l’organizer quando ti serve tutto il bagagliaio.",
     "check": "Misura il piano con il portellone chiuso. Un fondo antiscivolo non sostituisce i sistemi di ancoraggio del carico.",
     "question": "Meglio un organizer o una rete?",
-    "answer": "Gli scomparti aiutano a separare oggetti piccoli. Per stabilizzare un carico ingombrante valuta una rete omologata per i punti di fissaggio del veicolo."
+    "answer": "Gli scomparti aiutano a separare oggetti piccoli. Per stabilizzare un carico ingombrante valuta una rete omologata per i punti di fissaggio del veicolo.",
+    "asin": "B09ZHVSV9V"
   },
   {
     "id": "organizer-einesin",
@@ -74,10 +77,11 @@
       "EINESIN_6.PNG"
     ],
     "title": "Organizer da sedile Einesin",
-    "summary": "Tavolino pieghevole e tasche per i piccoli oggetti dei passeggeri.",
+    "summary": "Riunisci giochi e piccoli oggetti nelle tasche sul retro del sedile. Il tavolino si ripiega dopo l’uso.",
     "check": "Controlla la distanza dalle ginocchia e la posizione delle cinghie. Verifica quando è consentito aprire il tavolino e riponilo prima di partire.",
     "question": "Posso usarlo con un poggiatesta integrato?",
-    "answer": "Dipende dal passaggio delle cinghie. Prima di ordinare confronta le istruzioni di montaggio con una foto del retro del tuo sedile."
+    "answer": "Dipende dal passaggio delle cinghie. Prima di ordinare confronta le istruzioni di montaggio con una foto del retro del tuo sedile.",
+    "asin": "B0DDK94RFG"
   },
   {
     "id": "portadocumenti-pubblimania",
@@ -94,10 +98,11 @@
       "PUBBLIMANIA_6.PNG"
     ],
     "title": "Portadocumenti Pubblimania",
-    "summary": "Custodia a due ante per tenere in ordine i documenti dell’auto.",
+    "summary": "Una custodia a due ante per trovare il documento che cerchi senza svuotare il vano portaoggetti.",
     "check": "Confronta il formato interno con il documento più grande senza piegarlo. Evita di lasciare dati personali in vista.",
     "question": "Come organizzare le tasche?",
-    "answer": "Separa i documenti consultati spesso dai fogli di manutenzione. Verifica che la custodia si chiuda senza forzare anche quando è piena."
+    "answer": "Separa i documenti consultati spesso dai fogli di manutenzione. Verifica che la custodia si chiuda senza forzare anche quando è piena.",
+    "asin": "B0CL7GZHS1"
   },
   {
     "id": "ganci-uraqt",
@@ -114,10 +119,11 @@
       "URAQT_6.PNG"
     ],
     "title": "Ganci poggiatesta URAQT",
-    "summary": "Set da quattro ganci per appendere borse leggere al poggiatesta.",
+    "summary": "Quattro ganci per tenere le borse leggere sollevate dal pavimento dell’abitacolo.",
     "check": "Verifica forma e diametro dei supporti. Evita carichi pesanti e sporgenze davanti ai passeggeri.",
     "question": "Dove conviene riporre le borse pesanti?",
-    "answer": "Preferisci il bagagliaio e un sistema di fissaggio adeguato. Controlla il limite di carico specifico prima di appendere una borsa."
+    "answer": "Preferisci il bagagliaio e un sistema di fissaggio adeguato. Controlla il limite di carico specifico prima di appendere una borsa.",
+    "asin": "B0C555GQXZ"
   },
   {
     "id": "caricatore-belkin",
@@ -134,10 +140,11 @@
       "BELKIN_06.PNG"
     ],
     "title": "Caricabatteria USB Belkin",
-    "summary": "Un adattatore per alimentare dispositivi compatibili durante il viaggio.",
+    "summary": "Usa la presa dell’auto per ricaricare lo smartphone con un cavo USB compatibile.",
     "check": "Verifica la presa del veicolo e la potenza richiesta dal telefono. Controlla anche i connettori alle due estremità del cavo.",
     "question": "Come scelgo il cavo?",
-    "answer": "Identifica la porta sull’adattatore e quella del dispositivo. Se ti occorre ricarica rapida, verifica che telefono, cavo e caricatore supportino lo stesso protocollo."
+    "answer": "Identifica la porta sull’adattatore e quella del dispositivo. Se ti occorre ricarica rapida, verifica che telefono, cavo e caricatore supportino lo stesso protocollo.",
+    "asin": "B08558MGST"
   },
   {
     "id": "supporto-mohard",
@@ -154,10 +161,11 @@
       "mohard-6.PNG"
     ],
     "title": "Supporto da bocchetta Mohard",
-    "summary": "Un supporto orientabile per fissare lo smartphone alla griglia dell’aria.",
+    "summary": "Fissa il telefono alla bocchetta dell’aria e regola l’inclinazione dello schermo prima di partire.",
     "check": "Esamina forma e profondità delle alette. Una bocchetta circolare o fragile potrebbe non essere adatta. Misura il telefono con la custodia.",
     "question": "È meglio una clip o una ventosa?",
-    "answer": "La clip lascia libero il piano del cruscotto. Se devi orientare spesso le alette dell’aria, valuta un fissaggio separato dalla griglia."
+    "answer": "La clip lascia libero il piano del cruscotto. Se devi orientare spesso le alette dell’aria, valuta un fissaggio separato dalla griglia.",
+    "asin": null
   },
   {
     "id": "kit-furniture-clinic",
@@ -173,10 +181,11 @@
       "FURNITURE_6.PNG"
     ],
     "title": "Kit pelle Furniture Clinic",
-    "summary": "Detergente e balsamo per la cura dei rivestimenti in pelle.",
+    "summary": "Detergente e balsamo per trattare i sedili in pelle, dopo aver verificato il tipo di finitura.",
     "check": "Identifica la finitura del sedile sul manuale dell’auto. Prima di estendere il trattamento, esegui una prova in una zona nascosta.",
     "question": "Posso usarlo anche sulla similpelle?",
-    "answer": "Non dedurre la compatibilità dal colore o dalla consistenza. Cerca il materiale esplicitamente indicato sull’etichetta del detergente e del balsamo."
+    "answer": "Non dedurre la compatibilità dal colore o dalla consistenza. Cerca il materiale esplicitamente indicato sull’etichetta del detergente e del balsamo.",
+    "asin": "B08W4KSQ53"
   },
   {
     "id": "panni-mr-siga",
@@ -193,10 +202,11 @@
       "MRSIGA_6.PNG"
     ],
     "title": "Panni in microfibra MR.SIGA",
-    "summary": "Dodici panni da 32 × 32 cm per separare le diverse attività di pulizia.",
+    "summary": "Un set di dodici panni in microfibra per dedicare un panno diverso a vetri, specchietti e cruscotto.",
     "check": "Riserva panni diversi a vetri e cruscotto. Non passare sui display un panno usato sui cerchi, anche se sembra pulito.",
     "question": "Come evitare aloni sui vetri?",
-    "answer": "Dedica ai vetri un panno pulito, privo di residui di cere o balsami. Tieni un secondo panno asciutto per la passata finale."
+    "answer": "Dedica ai vetri un panno pulito, privo di residui di cere o balsami. Tieni un secondo panno asciutto per la passata finale.",
+    "asin": "B09573GMW6"
   },
   {
     "id": "aspirapolvere-severin",
@@ -213,10 +223,11 @@
       "SEVERIN_06.PNG"
     ],
     "title": "Aspirapolvere SEVERIN HV 7144",
-    "summary": "Aspiratore portatile ricaricabile per briciole e polvere nell’abitacolo.",
+    "summary": "Un aspiratore portatile senza fili per raccogliere briciole dai sedili e polvere dai tappetini.",
     "check": "Confronta autonomia e tempo di ricarica con la durata abituale della pulizia. Per i liquidi segui i limiti e le istruzioni del modello.",
     "question": "Cosa controllare per pulire tra i sedili?",
-    "answer": "Misura la fessura nel punto più stretto e confrontala con la bocchetta inclusa nella variante scelta. Verifica anche lo spazio per inclinare il corpo motore."
+    "answer": "Misura la fessura nel punto più stretto e confrontala con la bocchetta inclusa nella variante scelta. Verifica anche lo spazio per inclinare il corpo motore.",
+    "asin": "B01HFF6BI2"
   },
   {
     "id": "spazzola-uraqt",
@@ -233,10 +244,11 @@
       "SPAZZOLA_CERCHI_06.PNG"
     ],
     "title": "Spazzola per cerchi URAQT",
-    "summary": "Una spazzola in microfibra per raggiungere gli spazi tra le razze.",
+    "summary": "Raggiungi gli spazi tra le razze dei cerchi con una spazzola rivestita in microfibra.",
     "check": "Misura lo spazio più stretto fra le razze. Verifica la compatibilità con la finitura e sciacqua via la sabbia prima di passare la spazzola.",
     "question": "Posso usarla anche sulla carrozzeria?",
-    "answer": "È prudente separare gli strumenti. I residui raccolti sulle ruote possono segnare la vernice anche se la fibra è morbida."
+    "answer": "È prudente separare gli strumenti. I residui raccolti sulle ruote possono segnare la vernice anche se la fibra è morbida.",
+    "asin": "B09JZM33WK"
   },
   {
     "id": "tappetini-mokka",
@@ -253,10 +265,11 @@
       "ELEMENT_MOKKA_06.PNG"
     ],
     "title": "Tappetini ELEMENT per Opel Mokka",
-    "summary": "Tappetini sagomati in TPE con bordi rialzati per contenere lo sporco.",
+    "summary": "Bordi rialzati per contenere acqua e fango nel vano piedi. Verifica la versione della tua Opel Mokka.",
     "check": "Controlla generazione, anno e attacchi a pavimento. Non sovrapporre tappetini e verifica che i pedali abbiano la corsa libera.",
     "question": "Basta il nome Opel Mokka per scegliere?",
-    "answer": "No. Versioni e generazioni possono avere sagome diverse. Confronta in particolare il lato guida e le distanze fra gli ancoraggi originali."
+    "answer": "No. Versioni e generazioni possono avere sagome diverse. Confronta in particolare il lato guida e le distanze fra gli ancoraggi originali.",
+    "asin": "B08F5YKF7Y"
   },
   {
     "id": "cuscino-fortem",
@@ -273,10 +286,11 @@
       "FORTEM_AUTO_06.PNG"
     ],
     "title": "Cuscino lombare e seduta FORTEM",
-    "summary": "Due elementi in memory foam per adattare l’appoggio sul sedile.",
+    "summary": "Un cuscino per la seduta e un supporto lombare in memory foam per regolare i punti di appoggio.",
     "check": "Lo spessore modifica la posizione di guida. Controlla visibilità, cintura e distanza dai pedali. Verifica le indicazioni del costruttore del veicolo.",
     "question": "Come capire se serve anche la seduta?",
-    "answer": "Regola prima altezza, inclinazione e distanza del sedile di serie. Se la posizione è già alta, valuta con attenzione lo spessore aggiuntivo."
+    "answer": "Regola prima altezza, inclinazione e distanza del sedile di serie. Se la posizione è già alta, valuta con attenzione lo spessore aggiuntivo.",
+    "asin": "B01N6KTU29"
   },
   {
     "id": "copertura-simpeak",
@@ -293,10 +307,11 @@
       "SIMPEAK_06.PNG"
     ],
     "title": "Copertura parabrezza Simpeak",
-    "summary": "Una copertura esterna per limitare la formazione di ghiaccio in sosta.",
+    "summary": "Per chi parcheggia all’aperto, una copertura da applicare al parabrezza prima delle gelate.",
     "check": "Misura larghezza e altezza del vetro e controlla il fissaggio. Rimuovi la copertura e libera completamente il campo visivo prima di partire.",
     "question": "Dove riporre la copertura bagnata?",
-    "answer": "Durante il tragitto separala da bagagli e tessuti asciutti. Una volta a destinazione, stendila e lasciala asciugare secondo le istruzioni."
+    "answer": "Durante il tragitto separala da bagagli e tessuti asciutti. Una volta a destinazione, stendila e lasciala asciugare secondo le istruzioni.",
+    "asin": "B081YQ7PHL"
   },
   {
     "id": "parasole-laterali",
@@ -313,105 +328,130 @@
       "PARASOLE_06.PNG"
     ],
     "title": "Parasole per finestrini laterali",
-    "summary": "Schermi per attenuare la luce diretta sui sedili dei passeggeri.",
+    "summary": "Schermi per i finestrini laterali pensati per attenuare la luce diretta sui passeggeri.",
     "check": "Misura la parte vetrata, soprattutto negli angoli arrotondati. Verifica le regole locali e non ostacolare la visuale del conducente.",
     "question": "Posso abbassare il finestrino con il parasole montato?",
-    "answer": "Dipende dal tipo di aggancio e dalla posizione della schermatura. Verifica il manuale e rimuovi il parasole in caso di dubbio."
+    "answer": "Dipende dal tipo di aggancio e dalla posizione della schermatura. Verifica il manuale e rimuovi il parasole in caso di dubbio.",
+    "asin": "B01HXY5TH4"
   },
   {
     "id": "idea-17",
     "category": "Comfort",
     "name": "Coprisedile auto",
-    "description": "Protezione aggiuntiva del sedile.",
+    "description": "Controlla la sagoma dello schienale e la posizione degli airbag laterali. Scegli soltanto una copertura compatibile con il sedile e con le indicazioni del costruttore. Verifica anche l’accesso alle leve e agli attacchi delle cinture.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Coprisedile auto",
+    "asin": null
   },
   {
     "id": "idea-18",
     "category": "Comfort",
     "name": "Portabicchieri aggiuntivo",
-    "description": "Bevande più a portata di mano.",
+    "description": "Misura il diametro della borraccia alla base e nella parte più larga. Confrontalo con l’apertura e la profondità del supporto. A vettura ferma, controlla che il contenitore non intralci cambio, freno o comandi.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Portabicchieri aggiuntivo",
+    "asin": null
   },
   {
     "id": "idea-19",
     "category": "Sicurezza",
     "name": "Giubbotto riflettente",
-    "description": "Da tenere a bordo secondo le norme.",
+    "description": "Verifica i requisiti in vigore nei Paesi che attraverserai e la documentazione di conformità del capo. Controlla che la taglia permetta di indossarlo sopra una giacca. Riponilo dove puoi raggiungerlo prima di scendere.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Giubbotto ad alta visibilità",
+    "asin": null
   },
   {
     "id": "idea-20",
     "category": "Sicurezza",
     "name": "Triangolo emergenza",
-    "description": "Accessori per le soste di emergenza.",
+    "description": "Consulta le regole del Paese in cui viaggi. Controlla l’omologazione prevista, le istruzioni di montaggio e lo stato della base. Tienilo raggiungibile anche con il bagagliaio pieno.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Triangolo di emergenza",
+    "asin": null
   },
   {
     "id": "idea-21",
     "category": "Sicurezza",
     "name": "Torcia LED",
-    "description": "Illuminazione utile in emergenza.",
+    "description": "Per leggere una carta è utile una luce diffusa. Per lavorare con entrambe le mani valuta una torcia con supporto. Controlla il tipo di batteria, l’autonomia alla luminosità scelta e i limiti di temperatura per la conservazione in auto.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Torcia LED",
+    "asin": null
   },
   {
     "id": "idea-22",
     "category": "Sicurezza",
     "name": "Martelletto di emergenza",
-    "description": "Da valutare per il kit di sicurezza.",
+    "description": "Identifica il tipo di vetro di ciascun finestrino tramite il manuale o il costruttore. I rompivetro per cristalli temperati possono risultare inefficaci sul vetro stratificato. Controlla i limiti dichiarati e il sistema di fissaggio.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Martelletto di emergenza",
+    "asin": null
   },
   {
     "id": "idea-23",
     "category": "Sicurezza",
     "name": "Manometro pneumatici",
-    "description": "Controlla la pressione delle gomme.",
+    "description": "Confronta unità di misura e intervallo dello strumento con i valori indicati per il veicolo e il carico. Verifica che il raccordo raggiunga la valvola. Per una lettura confrontabile segui la procedura a pneumatici freddi indicata dal costruttore.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Manometro per pneumatici",
+    "asin": null
   },
   {
     "id": "idea-24",
     "category": "Viaggio",
     "name": "Borsa termica auto",
-    "description": "Per snack e bevande durante il viaggio.",
+    "description": "Misura l’altezza interna necessaria per tenere dritte le bottiglie. Distingui i modelli isolanti da quelli alimentati. Per gli alimenti deperibili segui le indicazioni di conservazione e controlla la temperatura effettiva.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Borsa termica per auto",
+    "asin": null
   },
   {
     "id": "idea-25",
     "category": "Viaggio",
     "name": "Supporto tablet poggiatesta",
-    "description": "Intrattenimento per i passeggeri.",
+    "description": "Misura il tablet con la custodia e la distanza tra le aste. Verifica il peso ammesso e le istruzioni di montaggio. Controlla che il supporto non interferisca con il poggiatesta o con i sistemi di ritenuta.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Supporto tablet da poggiatesta",
+    "asin": null
   },
   {
     "id": "idea-26",
     "category": "Viaggio",
     "name": "Coperta da viaggio",
-    "description": "Per le soste e i lunghi tragitti.",
+    "description": "Confronta le dimensioni aperte con lo spazio che occupa da piegata. Se la usi spesso, considera le istruzioni di lavaggio e il tempo di asciugatura. Evita di interporre tessuti spessi tra il corpo e le cinture di sicurezza.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Coperta da viaggio",
+    "asin": null
   },
   {
     "id": "idea-27",
     "category": "Viaggio",
     "name": "Borsa porta cavi",
-    "description": "Tieni in ordine i caricabatterie.",
+    "description": "Raccogli i cavi e gli adattatori che porti davvero con te. Prendi le misure del caricatore più ingombrante e lascia spazio per avvolgere i cavi senza piegare i connettori. Tieni separati i ricambi dai cavi di uso quotidiano.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Borsa portacavi",
+    "asin": null
   },
   {
     "id": "idea-28",
     "category": "Viaggio",
     "name": "Organizer documenti viaggio",
-    "description": "Biglietti e documenti in un posto.",
+    "description": "Controlla che il documento più grande entri senza pieghe. Per più viaggiatori valuta scomparti distinti e una chiusura che trattenga i fogli. Porta con te i documenti personali quando lasci il veicolo.",
     "url": null,
-    "photos": []
+    "photos": [],
+    "title": "Organizer per documenti di viaggio",
+    "asin": null
   }
 ]
