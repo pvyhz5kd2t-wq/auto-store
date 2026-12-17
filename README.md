@@ -53,3 +53,7 @@ Per un account autorizzato con credenziali UE versione 3.2, configurare AMAZON_C
 - `python3 -m unittest test_affiliate test_creators` usa risposte simulate, senza accesso al marketplace.
 
 Riferimenti: [autenticazione](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl), [accordo](https://programma-affiliazione.amazon.it/help/operating/agreement) e [politiche](https://programma-affiliazione.amazon.it/help/operating/policies). Le condizioni di licenza vietano la memorizzazione locale delle immagini pubblicitarie dei prodotti. Anche la memorizzazione dei link alle immagini è limitata a 24 ore. Non copiare tali file nell’archivio statico.
+
+## Anteprima privata senza server
+
+Dopo `python3 build.py`, esegui `python3 preview_offline.py /tmp/Auto-Store.html`. Apri il file scaricato in un browser con JavaScript abilitato. CSS, illustrazioni e pagine sono inclusi nel file. Solo i collegamenti esterni richiedono Internet. La navigazione tramite hash e il noindex sono riservati all’anteprima. Non distribuire questo file come sito pubblico.
