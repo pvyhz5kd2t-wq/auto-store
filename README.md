@@ -42,3 +42,14 @@ Il Tracking ID confermato dal titolare è `autostoreital-21`. Il modulo `affilia
 Prima di associare un nuovo articolo, confermare su Amazon.it titolo, variante, ASIN e destinazione e registrare la fonte. Inserire l’ASIN confermato in asin e l’URL generata da affiliate_url(asin) in url. Conservare i parametri ufficiali di eventuali link esistenti. Il controllo locale non certifica disponibilità, diritti sulle foto o attribuzione delle commissioni. Non usare URL di ricerca come se fossero schede di prodotti.
 
 Le dodici voci senza URL forniscono consigli generali a tre guide. Quando si attiva una voce, verificare che esistano la categoria, gli asset e almeno un collegamento da una guida. Aggiornare i test sui conteggi e generare da zero l’archivio per escludere eventuali pagine obsolete.
+
+## Verifica manuale con Creators API
+
+Per un account autorizzato con credenziali UE versione 3.2, configurare AMAZON_CREATORS_CLIENT_ID e AMAZON_CREATORS_CLIENT_SECRET tramite il gestore dei segreti per api.amazon.co.uk. Non inserire le credenziali nei file del progetto. L’integrazione è separata dal sito statico.
+
+- `python3 creators.py aspirapolvere-severin` richiede il titolo relativo all’ASIN tramite GetItems.
+- `python3 creators.py idea-17` cerca fino a tre candidati tramite SearchItems.
+- Confrontare manualmente modello e variante. Una ricerca per nome non dimostra la destinazione di un link breve. L’output è solo per la verifica, non viene scritto su disco né inserito nel sito.
+- `python3 -m unittest test_affiliate test_creators` usa risposte simulate, senza accesso al marketplace.
+
+Riferimenti: [autenticazione](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl), [accordo](https://programma-affiliazione.amazon.it/help/operating/agreement) e [politiche](https://programma-affiliazione.amazon.it/help/operating/policies). Le condizioni di licenza vietano la memorizzazione locale delle immagini pubblicitarie dei prodotti. Anche la memorizzazione dei link alle immagini è limitata a 24 ore. Non copiare tali file nell’archivio statico.

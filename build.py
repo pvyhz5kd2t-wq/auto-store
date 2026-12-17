@@ -62,7 +62,7 @@ def write(path, data):
     files.add(path)
 
 links = {'chi-siamo':'Chi siamo', 'contatti':'Contatti', 'privacy':'Privacy e cookie','affiliazione':'Affiliazione','note-legali':'Note legali'}
-notice = 'In qualità di Affiliato Amazon, ricevo un guadagno dagli acquisti idonei.'
+notice = 'In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.'
 def page(route, title, desc, body, kind='WebPage', listed=None):
     root = '../' * route.count('/') or './'
     canonical = BASE + route
