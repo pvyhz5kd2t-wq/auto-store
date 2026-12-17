@@ -162,3 +162,6 @@ h3{font-size:17px;margin:3px 0 7px}
 .cta.editorial{background:#eaf1ff;color:#1746af}
 .cta.editorial:hover{background:#d6e4ff}
 .text a,.text p{overflow-wrap:anywhere}
+.paid-notice{display:block;margin:14px 0 5px;text-align:center;color:#344867;font-size:13px;font-weight:600;line-height:1.35}
+.details .paid-notice{margin-top:auto}
+.paid-notice + .cta{margin-top:0}

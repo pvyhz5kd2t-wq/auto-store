@@ -126,7 +126,7 @@ def amazon(p, detail=False):
         if detail:
             return f'<a class="cta editorial" href="@/guide/{guide}/">Leggi la guida →</a>'
         return f'<a class="cta editorial" href="@/prodotti/{p["id"]}/">Cosa verificare →</a>'
-    return f'<a class="cta" aria-label="Vedi su Amazon, {p["title"]} (link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer sponsored">Vedi su Amazon {icon("out")}</a>'
+    return f'<span class="paid-notice">Pubblicità · Link affiliato</span><a class="cta" aria-label="Vedi su Amazon, {p["title"]} (pubblicità, link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer sponsored">Vedi su Amazon {icon("out")}</a>'
 
 def media(p, detail=False):
     alt = escape(p.get('alt',p['title']))

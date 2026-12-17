@@ -74,9 +74,19 @@ def check_site(root):
                     seen.add(href)
             p.evaluate("Promise.all(Array.from(document.images, i=>{i.loading='eager';return i.decode()}))")
             assert not p.locator('img:not([alt])').count()
+            assert 'In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.' in p.inner_text('footer')
+            assert p.locator('.paid-notice + a[rel~=sponsored]').count()==p.locator('a[rel~=sponsored]').count()
+            assert p.locator('.paid-notice').count()==p.locator('a[rel~=sponsored]').count()
             for size in sizes:
                 p.set_viewport_size(dict(width=size,height=844))
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (url,size)
+                assert p.evaluate('''Array.from(document.querySelectorAll('a[rel~=sponsored]')).every(a=>{
+                    if(!a.getClientRects().length) return true;
+                    const label=a.previousElementSibling;
+                    const gap=a.getBoundingClientRect().top-label.getBoundingClientRect().bottom;
+                    return label.innerText.includes('Pubblicità') && label.checkVisibility({opacityProperty:true,visibilityProperty:true})
+                        && gap>=0 && gap<=8;
+                })'''), (url,size)
             if os.getenv('AXE'):
                 p.evaluate('() => { ' + Path(os.environ['AXE']).read_text() + '\n}')
                 problems=p.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target])""")
