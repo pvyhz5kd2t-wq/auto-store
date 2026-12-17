@@ -3,11 +3,6 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 TRACKING_ID = 'autostoreital-21'
-SHORT = {
-    'supporto-lisen': 'https://link.amazon/B095SMPBw',
-    'supporto-mohard': 'https://link.amazon/B02RqcWYM',
-}
-
 # Allow only parameters observed on direct and SiteStripe product URLs.
 PARAMS = set('''tag linkCode linkId __mk_it_IT crid dib dib_tag keywords qid sprefix
 sr th gaOptInStatus ref_ pd_rd_plhdr hsa_cr_id i aref _encoding pf_rd_p pf_rd_r
@@ -26,10 +21,6 @@ def validate(items):
         if not re.fullmatch('[a-z0-9-]+', key) or key in seen_ids:
             raise ValueError(f'ID non valido o duplicato: {key}')
         seen_ids.add(key)
-        if asin is None:
-            if key not in SHORT or url != SHORT[key]:
-                raise ValueError(f'Link senza ASIN documentato: {key}')
-            continue
         affiliate_url(asin)
         if asin in seen_asins:
             raise ValueError(f'ASIN duplicato: {asin}')

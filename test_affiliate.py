@@ -20,11 +20,11 @@ class AffiliateTests(unittest.TestCase):
                 link = urlsplit(item['url'])
                 self.assertEqual(link.path.split('/')[-1], item['asin'])
                 self.assertEqual(parse_qs(link.query)['tag'], ['autostoreital-21'])
-        self.assertEqual(sum(bool(p['asin']) for p in items), 26)
+        self.assertEqual(sum(bool(p['asin']) for p in items), 28)
         self.assertTrue(all(p['url'] for p in items))
 
     def test_sitestripe_desktop_and_mobile(self):
-        for item in items[16:]:
+        for item in items[16:17] + items[18:]:
             with self.subTest(key=item['id']):
                 self.assertIn('linkId=', item['url'])
                 for edit in [item['url'].replace(item['asin'],''),
@@ -43,11 +43,17 @@ class AffiliateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate([direct,dict(direct,id='duplicate')])
 
+    def test_replacements_are_held(self):
+        expected = {'portabicchieri-aggiuntivo': 'B0B77H2GFC',
+                    'supporto-lisen': 'B0CGHNQ53C', 'supporto-mohard': 'B0GT8WXCWH'}
+        self.assertEqual({p['id']:p['asin'] for p in items if p.get('review_guide')}, expected)
+        for p in items:
+            if p['id'] in expected:
+                self.assertEqual(p['url'], affiliate_url(expected[p['id']]))
+                self.assertFalse(p['photos'])
+
     def test_no_guessing(self):
-        for link in [p for p in items if not p['asin'] and p['url']]:
-            with self.assertRaises(ValueError):
-                affiliate_url(link['url'].split('/')[-1])
-            with self.assertRaises(ValueError):
-                validate([dict(link,id='wrong-product')])
         with self.assertRaises(ValueError):
             validate([dict(direct,asin=None)])
+        with self.assertRaises(ValueError):
+            validate([dict(direct,url='https://link.amazon/')])

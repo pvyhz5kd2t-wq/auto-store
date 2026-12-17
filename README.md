@@ -24,14 +24,14 @@ Il test usa Chromium nel PATH e Playwright Python (verificato con 1.62.0). Per i
 
 ## Catalogo e immagini
 
-Gli ID sono stabili. Il catalogo contiene 28 voci attive. Prima di aggiungere una voce, completare i campi editoriali, la categoria, almeno una guida collegata e i due WebP (330 e 196 px). Verificare il tag e la destinazione con gli strumenti ufficiali. Per le due URL abbreviate il generatore accetta esclusivamente le stringhe originali.
+Gli ID sono stabili. Il catalogo contiene 28 schede, di cui 25 con collegamento commerciale attivo. Prima di aggiungere una voce, completare i campi editoriali, la categoria, almeno una guida collegata e i due WebP (330 e 196 px). Verificare il tag e la destinazione con gli strumenti ufficiali. Sono ammessi solo link diretti Amazon.it con ASIN e tag corrispondenti.
 
 Gli originali PNG e JPEG alla radice non hanno una licenza documentata. Non includerli nella distribuzione. Il campo photos conserva la corrispondenza storica senza il duplicato FURNITURE_5.PNG. Le illustrazioni generiche e la scena del lago sono state generate con IA per questo progetto. Il visualizzatore confronta accessori diversi e non offre viste fotografiche del medesimo modello. Per eventuali foto autorizzate verificare anche i diritti di ridimensionamento, le regole di hosting e l’esatta variante. Non copiare materiali dalle pagine Amazon.
 
 ## Prima della pubblicazione
 
 1. Verificare operatore, recapito, hosting, finalità, basi giuridiche, tempi di conservazione, destinatari, trasferimenti e obblighi fiscali. Aggiornare i testi legali per la gestione effettiva.
-2. Confermare il sito nell’account Amazon Associates Italia, l’ID autostoreital-21 e la versione vigente delle condizioni. Verificare tutti i prodotti e i due collegamenti abbreviati con gli strumenti ufficiali. Controllare le illustrazioni ed eventuali differenze rispetto alle varianti.
+2. Confermare il sito nell’account Amazon Associates Italia, l’ID autostoreital-21 e la versione vigente delle condizioni. Verificare tutti i prodotti con gli strumenti ufficiali. Controllare le illustrazioni ed eventuali differenze rispetto alle varianti.
 3. Rigenerare, ripetere i test e revisionare preview.zip. Solo dopo approvazione esplicita distribuire esclusivamente il contenuto di questo archivio, mai l’intero repository. Evitare di pubblicare la radice del branch con GitHub Pages. Nessuna automazione effettua il deploy.
 4. Dopo la pubblicazione verificare HTTPS, canonical, immagini, sitemap e indicizzazione in Search Console. Configurare compressione e cache con rivalidazione se disponibili sull’hosting. Monitorare clic e ordini aggregati in Associates e query in Search Console. Rivedere ogni mese destinazioni, disponibilità, descrizioni e informative. Non effettuare acquisti di prova tramite i propri link.
 
@@ -41,14 +41,14 @@ Il Tracking ID confermato dal titolare è `autostoreital-21`. Il modulo `affilia
 
 Prima di associare un nuovo articolo, confermare su Amazon.it titolo, variante, ASIN e destinazione e registrare la fonte. Inserire l’ASIN confermato in asin e l’URL generata da affiliate_url(asin) in url. Conservare i parametri ufficiali di eventuali link esistenti. Il controllo locale non certifica disponibilità, diritti sulle foto o attribuzione delle commissioni. Non usare URL di ricerca come se fossero schede di prodotti.
 
-Le dodici voci SiteStripe mantengono integralmente URL, ASIN e parametri forniti. Il campo guide_topic le collega a tre guide tematiche. Quando si attiva una voce, verificare che esistano la categoria, gli asset e almeno un collegamento da una guida. Aggiornare i test sui conteggi e generare da zero l’archivio per escludere eventuali pagine obsolete.
+Le dodici schede aggiuntive usano gli ultimi URL forniti dal titolare. Il campo guide_topic le collega a tre guide tematiche. Quando si attiva una voce, verificare che esistano la categoria, gli asset e almeno un collegamento da una guida. Aggiornare i test sui conteggi e generare da zero l’archivio per escludere eventuali pagine obsolete.
 
 ## Verifica manuale con Creators API
 
 Per un account autorizzato con credenziali UE versione 3.2, configurare AMAZON_CREATORS_CLIENT_ID e AMAZON_CREATORS_CLIENT_SECRET tramite il gestore dei segreti per api.amazon.co.uk. Non inserire le credenziali nei file del progetto. L’integrazione è separata dal sito statico.
 
 - `python3 creators.py aspirapolvere-severin` richiede il titolo relativo all’ASIN tramite GetItems.
-- `python3 creators.py supporto-lisen` cerca fino a tre candidati tramite SearchItems.
+- `python3 creators.py supporto-lisen` richiede il titolo per il codice B0CGHNQ53C.
 - Confrontare manualmente modello e variante. Una ricerca per nome non dimostra la destinazione di un link breve. L’output è solo per la verifica, non viene scritto su disco né inserito nel sito.
 - `python3 -m unittest test_affiliate test_creators` usa risposte simulate, senza accesso al marketplace.
 
@@ -61,7 +61,7 @@ Dopo `python3 build.py`, esegui `python3 preview_offline.py /tmp/Auto-Store.html
 
 ## Controlli prima del rilascio del catalogo a 28 articoli
 
-- Le URL originali sono preservate. Confermare la destinazione e il tag di LISEN e Mohard tramite SiteStripe. Verificare il modello e la variante su Amazon.it per ogni scheda. Il portabicchieri B0FFBHKLP6 cita letti a castello e dormitori nel percorso. Verificare la destinazione d’uso prima di consigliarlo in auto.
+- Le tre destinazioni sostituite (LISEN B0CGHNQ53C, Mohard B0GT8WXCWH e portabicchieri B0B77H2GFC) richiedono conferma di titolo, variante, tipo di fissaggio e uso automobilistico prima di riattivare la vendita. Le illustrazioni indicano cosa misurare. Non attribuire caratteristiche delle vecchie varianti a quelle nuove.
 - Le schede di sicurezza non certificano conformità o idoneità. Confermare in particolare il giubbotto e il martelletto, i cui URL mobili non contengono il nome commerciale.
 - Il pacchetto di revisione non contiene i materiali fotografici originali. Le immagini generiche in WebP sono illustrative, non fotografie dei modelli.
 - Per le pagine legali completare i dati pubblici del gestore e le condizioni effettive del fornitore di hosting prima di pubblicare. La build di revisione mostra esplicitamente le informazioni non confermate.

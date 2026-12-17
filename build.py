@@ -129,9 +129,10 @@ def amazon(p, detail=False):
     return f'<a class="cta" aria-label="Vedi su Amazon, {p["title"]} (link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener noreferrer sponsored">Vedi su Amazon {icon("out")}</a>'
 
 def media(p, detail=False):
+    alt = escape(p.get('alt',p['title']))
     priority = 'loading="eager" fetchpriority="high"' if detail else 'loading="lazy"'
     variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 330w" sizes="(max-width:540px) 32vw, 205px" """
-    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {p['title']}"></button>
+    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {alt}"></button>
 <button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
 
 def card(k):
@@ -174,7 +175,7 @@ for k,p in products.items():
     cat=p['category']
     related=[s for s,g in guides.items() if k in g[1]]
     alternatives=[j for j in products if j!=k and products[j]['category']==cat][:3]
-    note = ('Scheda informativa. Il collegamento commerciale è sospeso in attesa di verifica.'
+    note = ('ASIN {0}. Destinazione e compatibilità con l’auto in verifica.'.format(p['asin'])
             if p.get('review_guide') else 'Controlla foto, prezzo e disponibilità su Amazon.it. ASIN '+p['asin'])
     body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
 <div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
@@ -183,7 +184,8 @@ for k,p in products.items():
 <h2>Domande frequenti</h2><details><summary>{p['question']}</summary><p>{p['answer']}</p></details>
 <details><summary>Dove trovo le condizioni di vendita?</summary><p>Consulta su Amazon.it la variante scelta, il venditore, la consegna e le condizioni di reso prima di ordinare.</p></details>
 <h2>Guide correlate</h2>{reading(related)}<h2>Altre idee per la tua auto</h2>{grid(alternatives)}'''
-    page('prodotti/'+k+'/',p['title'],p['summary']+' Consulta i consigli per la scelta.',body,'ItemPage')
+    meta = p['summary'] + (' Compatibilità da verificare.' if p.get('review_guide') else ' Consulta i consigli per la scelta.')
+    page('prodotti/'+k+'/',p.get('seo', p['title']),meta,body,'ItemPage')
 
 page('guide/', 'Guide per la tua auto','Consigli per scegliere gli accessori, proteggere gli interni e organizzare i viaggi.', '<h1>Guide per la tua auto</h1>'+reading(guides),'CollectionPage')
 for s,(title,ids,sections) in guides.items():
