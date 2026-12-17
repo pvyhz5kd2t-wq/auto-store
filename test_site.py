@@ -67,7 +67,7 @@ def check_site(root):
         p.set_viewport_size(dict(width=390,height=844))
         p.goto(base)
         assert p.locator('.cta').first.bounding_box()['y']+46<844
-        for i,n in enumerate([8,3,5,5,3]):
+        for i,n in enumerate([8,3,5,5,5,5,5]):
             p.locator('[data-filter]').nth(i).click()
             assert p.locator('.card:visible').count()==n
         p.locator('[data-filter]').first.click()
@@ -75,13 +75,15 @@ def check_site(root):
         assert p.inner_text('#count')=='1 prodotto'
         p.fill('input','xjzz')
         p.click('#empty a')
-        p.click('#more')
-        assert p.locator('.card:visible').count()==16
+        for expected in (16,24,28):
+            p.click('#more')
+            assert p.locator('.card:visible').count()==expected
+        assert p.is_hidden('#more')
         for btn in p.locator('.zoom').all():
             btn.tap()
             img=p.locator('dialog > img')
             assert img.get_attribute('src').endswith(btn.locator('img').get_attribute('src').split('/')[-1])
-            assert p.locator('.thumbs button').count()==16
+            assert p.locator('.thumbs button').count()==28
             original=img.get_attribute('src')
             p.keyboard.press('ArrowRight')
             assert img.get_attribute('src')!=original
@@ -108,9 +110,9 @@ def check_site(root):
         assert p.inner_text('#count')=='1 prodotto'
         nojs=browser.new_page(java_script_enabled=False)
         nojs.goto(base)
-        assert nojs.locator('.cta:visible').count()==16
+        assert nojs.locator('.cta:visible').count()==28
         nojs.locator('[data-filter=Comfort]').click()
-        assert nojs.locator('.cta').count()==3
+        assert nojs.locator('.cta').count()==5
         assert not errors,errors[:5]
         print('Search, filters, pagination, galleries, favorites, no-JS and requests OK')
         browser.close()

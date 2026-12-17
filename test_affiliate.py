@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import unittest
+from urllib.parse import urlsplit, parse_qs
 from affiliate import affiliate_url, validate
 
 items = json.loads(Path('source/catalog.json').read_text())
@@ -16,7 +17,21 @@ class AffiliateTests(unittest.TestCase):
         self.assertEqual(len(items),28)
         for item in items:
             if item['asin']:
-                self.assertEqual(affiliate_url(item['asin']),item['url'].split('&')[0])
+                link = urlsplit(item['url'])
+                self.assertEqual(link.path.split('/')[-1], item['asin'])
+                self.assertEqual(parse_qs(link.query)['tag'], ['autostoreital-21'])
+        self.assertEqual(sum(bool(p['asin']) for p in items), 26)
+        self.assertTrue(all(p['url'] for p in items))
+
+    def test_sitestripe_desktop_and_mobile(self):
+        for item in items[16:]:
+            with self.subTest(key=item['id']):
+                self.assertIn('linkId=', item['url'])
+                for edit in [item['url'].replace(item['asin'],''),
+                             item['url'].replace('autostoreital-21','wrong'),
+                             item['url']+'&tag=autostoreital-21']:
+                    with self.assertRaises(ValueError):
+                        validate([dict(item,url=edit)])
 
     def test_wrong_tag_or_destination(self):
         for url in [direct['url']+'&tag=',direct['url']+'x',direct['url'].replace('.it','.com'),

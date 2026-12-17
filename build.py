@@ -27,16 +27,18 @@ for group, slug, title in [
     ('Sicurezza', 'dotazioni-emergenza', 'Dotazioni di emergenza in auto, cosa verificare'),
     ('Viaggio', 'accessori-da-viaggio', 'Organizzare una partenza con bagagli e tablet'),
 ]:
-    topics = [(p['title'],p['description']) for p in items
-              if not p['url'] and p['category']==group]
+    topics = [(p['guide_topic'],p['description']) for p in items
+              if p.get('guide_topic') and p['category']==group]
     if topics:
-        guides[slug] = (title, [], topics)
+        guides[slug] = (title, [p['id'] for p in items if p.get('guide_topic') and p['category']==group], topics)
 
 categories = {
     'Tecnologia': 'Supporti e alimentazione per lo smartphone in viaggio.',
     'Organizzazione': 'Soluzioni per tenere in ordine sedili, documenti e bagagliaio.',
     'Pulizia': 'Accessori per la cura degli interni, dei tappetini e dei cerchi.',
-    'Comfort': 'Idee per la seduta, la protezione dal sole e la sosta invernale.'
+    'Comfort': 'Idee per la seduta, la protezione dal sole e la sosta invernale.',
+    'Sicurezza': 'Visibilità, segnalazione e controlli da fare prima di mettersi in viaggio.',
+    'Viaggio': 'Accessori per le soste, i passeggeri e i documenti da portare con te.'
 }
 icons = {
     'Tutti': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -44,6 +46,8 @@ icons = {
     'Organizzazione':'M3 7l9-4 9 4v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5',
     'Pulizia':'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6M16 5h6',
     'Comfort':'M5 3h3l3 11h8q2 0 2 3v1H9Q7 18 6 14zM4 21h16',
+    'Sicurezza':'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+    'Viaggio':'M3 7h18v13H3zM8 7V4h8v3M7 7v13M17 7v13',
     'heart':'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',
     'book':'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
     'search':'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
@@ -143,7 +147,7 @@ hero='''<section class="hero"><picture><source media="(max-width:650px)" srcset=
 <div><small><i></i> AUTO STORE ITALIA</small><h1>Accessori auto per<br>ogni viaggio.</h1>
 <p>Idee pratiche per la tua auto, dalla città alle lunghe distanze.</p></div></section>'''
 order=list(dict.fromkeys(['supporto-lisen','organizer-athlon','aspirapolvere-severin','cuscino-fortem',*products]))
-page('', 'Accessori auto utili per ogni viaggio','Scopri accessori auto per comfort, pulizia e organizzazione. Confronta le soluzioni e verifica prezzi e disponibilità su Amazon.it.',
+page('', 'Accessori auto utili per ogni viaggio','Accessori per comfort, pulizia, organizzazione, tecnologia, sicurezza e viaggio. Confronta le soluzioni e verifica prezzi e disponibilità su Amazon.it.',
      hero+catalogue(order,'home')+'<div class="heading"><h2>Guide per la tua auto</h2><a href="guide/">Tutte le guide →</a></div>'+reading(list(guides)[:4]),'CollectionPage',order)
 page('preferiti/', 'Preferiti','Ritrova gli accessori che hai salvato in questo browser.', '<h1>Preferiti</h1><p>Salvati solo in questo browser.</p><noscript>Attiva JavaScript per filtrare i preferiti.</noscript>'+catalogue(order,'saved'))
 for cat, desc in categories.items():
@@ -157,7 +161,7 @@ for k,p in products.items():
     body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
 <div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
 <h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p)}
-<p class="note">Verifica foto, prezzo e disponibilità su Amazon.it. {("ASIN " + p["asin"]) if p["asin"] else ""}</p></div></section>
+<p class="note">Controlla foto, prezzo e disponibilità su Amazon.it. {("ASIN " + p["asin"]) if p["asin"] else ""}</p></div></section>
 <h2>Domande frequenti</h2><details><summary>{p['question']}</summary><p>{p['answer']}</p></details>
 <details><summary>Dove trovo le condizioni di vendita?</summary><p>Consulta su Amazon.it la variante scelta, il venditore, la consegna e le condizioni di reso prima di ordinare.</p></details>
 <h2>Guide correlate</h2>{reading(related)}<h2>Altre idee per la tua auto</h2>{grid(alternatives)}'''
@@ -176,14 +180,15 @@ contact = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'Recapito in att
 owner = OWNER or 'Identità del gestore in attesa di conferma.'
 legal = {
     'chi-siamo': '''<p>AUTO STORE Italia raccoglie idee per la cura dell’auto e per gli spostamenti quotidiani. Organizziamo la selezione per uso, spazio disponibile e compatibilità.</p><h2>Come lavoriamo</h2><p>Le schede riassumono le informazioni disponibili nel catalogo e propongono controlli pratici prima dell’acquisto. Non sono prove su strada o recensioni di acquirenti. Le illustrazioni generate con IA rappresentano il tipo di accessorio. Per riconoscere il modello esatto consulta la scheda del venditore.</p>''',
-    'affiliazione': f'''<p>{notice}</p><p>I pulsanti “Vedi su Amazon” sono link di affiliazione e aprono Amazon in una nuova scheda. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Verifica sempre la variante nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Le immagini sono illustrazioni indicative generate con IA. Controlla le fotografie del modello sulla pagina Amazon prima di acquistare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
-    'contatti': f'<p>{owner}</p><p>Per correzioni, segnalazioni sui contenuti o richieste relative alla privacy puoi usare il recapito del gestore.</p><p>{contact}</p><p>Per gli ordini rivolgiti al venditore tramite il tuo account Amazon. Non inviare dati di pagamento.</p>',
+    'affiliazione': f'''<p>{notice}</p><p>I pulsanti “Vedi su Amazon” sono link di affiliazione e aprono Amazon in una nuova scheda. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Il codice affiliato è autostoreital-21. La commissione non comporta un costo aggiuntivo per te. Verifica sempre variante, venditore e condizioni nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Le immagini sono illustrazioni indicative generate con IA. Controlla le fotografie del modello sulla pagina Amazon prima di acquistare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
+    'contatti': f'<p>{owner}</p><p>Per correzioni, segnalazioni sui contenuti o richieste relative alla privacy puoi usare il recapito del gestore.</p><p>{contact}</p><p>Per una segnalazione indica il titolo della pagina e, se presente, l’ASIN. Per gli ordini rivolgiti al venditore tramite il tuo account Amazon. Non inviare dati di pagamento.</p>',
     'privacy': f'''<h2>Titolare e contatti</h2><p>{owner} {contact}</p>
 <h2>Navigazione</h2><p>Per consegnare le pagine il servizio di hosting riceve indirizzo IP, URL richiesto e informazioni tecniche del browser. La ricerca avviene localmente nella pagina principale. Le ricerche inviate dalle altre pagine possono comparire nell’URL e nei log del servizio. Evita dati personali.</p>
+<h2>Finalità e basi giuridiche</h2><p>Il servizio usa i dati tecnici per rendere disponibili le pagine e proteggere il sito, sulla base del legittimo interesse alla sicurezza e alla continuità del servizio. Le preferenze salvate servono a erogare la funzione richiesta. Per le richieste inviate via email si utilizzano il recapito e il contenuto del messaggio per rispondere e gestire eventuali obblighi di legge. Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta, salvo obblighi di legge o tutela di diritti.</p>
 <h2>Preferiti e cookie</h2><p>Il sito non installa cookie pubblicitari o di analisi. Quando salvi un preferito, gli identificatori degli accessori sono memorizzati nel browser tramite localStorage per mostrarti la selezione richiesta. Puoi rimuoverli con il cuore o cancellando i dati del sito. Rimangono finché non li rimuovi o il browser li elimina.</p>
-<h2>Link commerciali</h2><p>Quando apri un collegamento Amazon, il sito esterno riceve la richiesta con i parametri di affiliazione e applica la propria informativa privacy.</p>
+<h2>Link commerciali</h2><p>Quando apri un collegamento Amazon, il sito esterno riceve la richiesta con i parametri di affiliazione e applica la propria informativa privacy. La consultazione del catalogo non carica immagini o script di Amazon. I collegamenti commerciali non inviano ad Amazon la tua lista dei preferiti.</p>
 <h2>Diritti</h2><p>Puoi contattare il titolare per esercitare i diritti previsti dal GDPR, inclusi accesso, rettifica, cancellazione, limitazione, opposizione e portabilità ove applicabili. Puoi proporre reclamo al Garante per la protezione dei dati personali.</p>''',
-    'note-legali':f'<p>{owner} {contact}</p><p>AUTO STORE Italia è un sito editoriale indipendente. I marchi citati appartengono ai rispettivi titolari. Le indicazioni generali non sostituiscono il manuale del veicolo o le istruzioni del produttore. Per installazione, uso e sicurezza verifica la documentazione della variante acquistata.</p>'
+    'note-legali':f'<p>{owner} {contact}</p><p>AUTO STORE Italia è un sito editoriale indipendente. I marchi citati appartengono ai rispettivi titolari. Questo sito non gestisce pagamenti, spedizioni o resi. Per accessori di sicurezza, la presenza nel catalogo non attesta omologazione, conformità o idoneità per una specifica vettura. Le indicazioni generali non sostituiscono il manuale del veicolo o le istruzioni del produttore. Per installazione, uso e sicurezza verifica la documentazione della variante acquistata.</p>'
 }
 for slug,label in links.items():
     page(slug+'/', label, label+' di AUTO STORE Italia. Informazioni sul sito e sulla selezione degli accessori.',f'<article class="text"><h1>{label}</h1>{legal[slug]}</article>')
