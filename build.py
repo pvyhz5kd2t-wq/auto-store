@@ -78,6 +78,7 @@ notice = 'In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti i
 def page(route, title, desc, body, kind='WebPage', listed=None):
     root = '../' * route.count('/') or './'
     canonical = BASE + route
+    verification = '<meta name="google-site-verification" content="Mc6ZcGbwWieDj5E97bfYIT6g8jh5ASi6nLAADXX7QqI" />\n' if route == '' else ''
     pages.append(canonical)
     label = escape(title+' | AUTO STORE Italia')
     desc = escape(desc)
@@ -97,7 +98,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'">
-<title>{label}</title><meta name="description" content="{desc}">
+{verification}<title>{label}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="@/assets/mark.svg">
 <meta property="og:title" content="{label}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{BASE}assets/social.jpg"><meta property="og:url" content="{canonical}">
