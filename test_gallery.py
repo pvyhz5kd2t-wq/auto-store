@@ -38,7 +38,7 @@ def run():
             page.locator('.zoom').first.tap()
             assert page.locator('dialog img').get_attribute('src').endswith('/'+item['id']+'.webp')
             def verify(n):
-                suffix = '.webp' if n == 1 else f'-view{n}.svg'
+                suffix = '.webp' if n == 1 else f'-view{n}.webp'
                 image = page.locator('dialog img')
                 assert image.get_attribute('src').endswith('/'+item['id']+suffix)
                 assert page.locator('dialog output').inner_text() == f'{n}/4'

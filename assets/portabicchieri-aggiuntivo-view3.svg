@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" stroke-linejoin="round" stroke-linecap="round">
-<title>Illustrazione generata indicativa · Portabicchieri aggiuntivo · Diametro interno da verificare</title>
-<defs><linearGradient id="ice" x2="0.8" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#aedaff"/></linearGradient><linearGradient id="navy" x2="0.8" y2="1"><stop stop-color="#526883"/><stop offset="1" stop-color="#152c50"/></linearGradient><linearGradient id="denim" x2="0.8" y2="1"><stop stop-color="#499fff"/><stop offset="1" stop-color="#2361d6"/></linearGradient><clipPath id="lens"><circle cx="200" cy="160" r="140"/></clipPath></defs>
-<rect width="400" height="320" rx="22" fill="#f2f7ff"/>
-<g clip-path="url(#lens)"><g transform="translate(200 160) scale(1.85) translate(-199 -120)"><path d="M111 119L131 228Q200 258 269 228L289 119Z" fill="url(#navy)" stroke="#152c50" stroke-width="4"/><ellipse cx="200" cy="120" rx="89" ry="43" fill="url(#denim)" stroke="#152c50" stroke-width="4"/><ellipse cx="200" cy="120" rx="67" ry="29" fill="#152c50" stroke="#152c50" stroke-width="4"/></g></g><ellipse cx="200" cy="160" rx="140" ry="140" fill="none" stroke="#2361d6" stroke-width="4"/>
-</svg>

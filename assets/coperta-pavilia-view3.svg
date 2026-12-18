@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" stroke-linejoin="round" stroke-linecap="round">
-<title>Illustrazione generata indicativa · Coperta da viaggio PAVILIA · Bordo del tessuto ripiegato</title>
-<defs><linearGradient id="ice" x2="0.8" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#aedaff"/></linearGradient><linearGradient id="navy" x2="0.8" y2="1"><stop stop-color="#526883"/><stop offset="1" stop-color="#152c50"/></linearGradient><linearGradient id="denim" x2="0.8" y2="1"><stop stop-color="#499fff"/><stop offset="1" stop-color="#2361d6"/></linearGradient><clipPath id="lens"><circle cx="200" cy="160" r="140"/></clipPath></defs>
-<rect width="400" height="320" rx="22" fill="#f2f7ff"/>
-<g clip-path="url(#lens)"><g transform="translate(200 160) scale(1.85) translate(-121 -179)"><rect x="90" y="103" width="220" height="133" rx="18" fill="url(#denim)" stroke="#152c50" stroke-width="4"/><rect x="90" y="84" width="220" height="123" rx="18" fill="url(#ice)" stroke="#152c50" stroke-width="4"/><path d="M102 175H295M102 158H295M135 89V201M152 89V201" fill="none" stroke="#2361d6" stroke-width="6"/></g></g><ellipse cx="200" cy="160" rx="140" ry="140" fill="none" stroke="#2361d6" stroke-width="4"/>
-</svg>

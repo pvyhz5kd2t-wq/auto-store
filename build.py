@@ -66,10 +66,7 @@ def icon(name):
     return f'<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="{icons[name]}"/></svg>'
 
 files = set()
-gallery = json.loads(Path('source/gallery.json').read_text())
-if set(gallery) != set(products) or any(len(v) != 3 for v in gallery.values()):
-    raise ValueError('Expected three schematic views per product')
-files.update(f'assets/{key}-view{i}.svg' for key in gallery for i in range(2, 5))
+files.update(f'assets/{key}-view{i}.webp' for key in products for i in range(2, 5))
 pages = []
 def write(path, data):
     f = Path(path)
@@ -109,7 +106,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:locale" content="it_IT">
 {'<meta name="robots" content="noindex,follow">' if route=='preferiti/' else ''}
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102343">
-<link rel="stylesheet" href="@/assets/style.css?v=gallery3"><script defer src="@/assets/app.js?v=gallery3"></script>
+<link rel="stylesheet" href="@/assets/style.css?v=gallery4"><script defer src="@/assets/app.js?v=gallery4"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><a class="skip" href="#main">Vai al contenuto</a>
 <header><div class="wrap bar">{logo}
@@ -119,7 +116,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <footer><div class="wrap"><a class="up" href="#top">Torna su ↑</a>{logo}
 <p>{notice}</p><nav aria-label="Categorie del catalogo">{catnav}</nav><nav aria-label="Informazioni">{nav}</nav><small>© 2026 AUTO STORE Italia</small></div></footer>
 <dialog aria-label="Galleria del prodotto">
-<div class="gallery-top"><strong>Illustrazioni generate · indicative</strong><button class="close" aria-label="Chiudi" autofocus>×</button></div>
+<div class="gallery-top"><strong>Immagini illustrative generate con IA</strong><button class="close" aria-label="Chiudi" autofocus>×</button></div>
 <img src="@/assets/mark.svg" alt="" width="400" height="320" draggable="false">
 <div class="gallery-controls"><button class="prev" aria-label="Immagine precedente">←</button><output aria-live="polite"></output><button class="next" aria-label="Immagine successiva">→</button></div>
 <p class="gallery-caption"></p>
@@ -141,12 +138,12 @@ def amazon(p, detail=False):
     return f'<span class="paid-notice">Pubblicità · Link affiliato</span><a class="cta" aria-label="Vedi su Amazon, {p["title"]} (pubblicità, link affiliato)" href="{escape(p["url"])}" target="_blank" rel="noopener sponsored" referrerpolicy="strict-origin">Vedi su Amazon {icon("out")}</a>'
 
 def media(p, detail=False):
-    alt = escape(p.get('alt',p['title']))
-    views = ' '.join(f'@/assets/{p["id"]}-view{i}.svg' for i in range(2, 5))
-    captions = escape(json.dumps(['Panoramica', *gallery[p['id']]], ensure_ascii=False))
+    alt = escape(p['title'])
+    views = ' '.join(f'@/assets/{p["id"]}-view{i}.webp' for i in range(2, 5))
+    captions = escape(json.dumps(['Panoramica', 'Altra prospettiva', 'Dettaglio', 'Esempio d’uso'], ensure_ascii=False))
     priority = 'loading="eager" fetchpriority="high"' if detail else 'loading="lazy"'
-    variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 330w" sizes="(max-width:540px) 32vw, 205px" """
-    return f'''<div class="media"><button class="zoom" data-views="{views}" data-captions="{captions}" data-title="{escape(p['title'])}" aria-haspopup="dialog" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {alt}"></button>
+    variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 600w" sizes="(max-width:540px) 32vw, 205px" """
+    return f'''<div class="media"><button class="zoom" data-views="{views}" data-captions="{captions}" data-title="{escape(p['title'])}" aria-haspopup="dialog" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione generata con IA, {alt}"></button>
 <button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
 
 def card(k):
@@ -163,7 +160,7 @@ def catalogue(ids, mode):
     return f'''<section data-mode="{mode}"><div class="heading"><h2 id="catalogo">Accessori { 'in evidenza' if mode=='home' else 'selezionati' }</h2>
 <span id="count" aria-live="polite">{len(ids)} prodotti</span></div>
 {filters if mode=="home" else ''}{disclosure()}
-<p class="note">Illustrazioni indicative. Verifica foto, variante e disponibilità su Amazon.it.</p>
+<p class="note">Immagini generate con IA. Verifica foto, variante e disponibilità su Amazon.it.</p>
 {grid(ids)}<div id="empty" hidden><h3>{'Nessun preferito salvato' if mode=='saved' else 'Nessun prodotto trovato'}</h3><a href="@/#catalogo">Mostra tutti i prodotti</a></div>
 <button id="more" hidden>Mostra altri prodotti</button></section>'''
 
@@ -191,7 +188,7 @@ for k,p in products.items():
     alternatives=[j for j in products if j!=k and products[j]['category']==cat][:3]
     note = ('ASIN {0}. Destinazione e compatibilità con l’auto in verifica.'.format(p['asin'])
             if p.get('review_guide') else 'Controlla foto, prezzo e disponibilità su Amazon.it. ASIN '+p['asin'])
-    body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Illustrazione indicativa. La variante reale può differire.</p></div>
+    body=f'''<section class="product" data-id="{k}"><div>{media(p,True)}<p class="note">Immagini illustrative generate con IA. Aspetto, dettagli e accessori mostrati possono differire dal modello in vendita.</p></div>
 <div><a href="@/categorie/{cat.lower()}/">{cat}</a><h1>{p['title']}</h1><p>{p['summary']}</p>
 <h2>Prima dell’acquisto</h2><p>{p['check']}</p>{disclosure()}{amazon(p,True)}
 <p class="note">{note}</p></div></section>

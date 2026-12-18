@@ -130,7 +130,7 @@ def check_site(root):
             assert p.locator('dialog button').count()==3 and p.is_visible('dialog .close')
             original=img.get_attribute('src')
             p.keyboard.press('ArrowRight')
-            assert img.get_attribute('src').endswith('-view2.svg')
+            assert img.get_attribute('src').endswith('-view2.webp')
             p.evaluate('''()=>{
               const el=document.querySelector('dialog img');
               for(const [type,x] of [['touchstart',10],['touchend',190]]){

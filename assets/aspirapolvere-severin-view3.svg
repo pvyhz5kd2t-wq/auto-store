@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" stroke-linejoin="round" stroke-linecap="round">
-<title>Illustrazione generata indicativa · Aspirapolvere SEVERIN HV 7144 · Bocchetta di aspirazione</title>
-<defs><linearGradient id="ice" x2="0.8" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#aedaff"/></linearGradient><linearGradient id="navy" x2="0.8" y2="1"><stop stop-color="#526883"/><stop offset="1" stop-color="#152c50"/></linearGradient><linearGradient id="denim" x2="0.8" y2="1"><stop stop-color="#499fff"/><stop offset="1" stop-color="#2361d6"/></linearGradient><clipPath id="lens"><circle cx="200" cy="160" r="140"/></clipPath></defs>
-<rect width="400" height="320" rx="22" fill="#f2f7ff"/>
-<g clip-path="url(#lens)"><g transform="translate(200 160) scale(1.85) translate(-105 -198)"><path d="M68 211L164 119L233 176L155 218Z" fill="url(#ice)" stroke="#152c50" stroke-width="4"/><path d="M149 132L229 95Q315 55 330 120L293 171L218 192Z" fill="url(#denim)" stroke="#152c50" stroke-width="4"/><path d="M234 114Q302 76 306 118L283 137Z" fill="#f8fcff" stroke="#152c50" stroke-width="4"/><path d="M58 207L106 183L115 217H58Z" fill="url(#navy)" stroke="#152c50" stroke-width="4"/></g></g><ellipse cx="200" cy="160" rx="140" ry="140" fill="none" stroke="#2361d6" stroke-width="4"/>
-</svg>
