@@ -10,9 +10,12 @@ from affiliate import validate
 BASE = os.getenv('SITE_URL', 'https://pvyhz5kd2t-wq.github.io/auto-store/').rstrip('/') + '/'
 if not re.fullmatch(r'https://(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(?:/[a-zA-Z0-9_-]+)*/', BASE):
     raise ValueError('SITE_URL non valido')
-EMAIL = os.getenv('CONTACT_EMAIL', 'vezetiuandrei@gmail.com')
+# Public contact confirmed by the administrator. No tax or legal status implied.
+SITE_OWNER = 'Vezetiu Andrei'
+CONTACT_EMAIL = 'vezetiuandrei@gmail.com'
+EMAIL = os.getenv('CONTACT_EMAIL', CONTACT_EMAIL)
 assert not EMAIL or re.fullmatch(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]+', EMAIL)
-OWNER = escape(os.getenv('SITE_OWNER', 'Vezetiu Andrei').strip())
+OWNER = escape(os.getenv('SITE_OWNER', SITE_OWNER).strip())
 BUSINESS = escape(os.getenv('BUSINESS_DETAILS', '').strip())
 PROVIDER = 'Cloudflare Pages' if os.getenv('PAGES_BUILD') == '1' else 'GitHub Pages'
 HOST_INFO = escape(os.getenv('HOST_PRIVACY', 'GitHub Pages registra gli indirizzi IP dei visitatori per motivi di sicurezza. I tempi di conservazione dei log sono stabiliti da GitHub secondo la propria informativa sulla privacy. Il gestore del sito non stabilisce la durata di questi log.').strip())
@@ -199,12 +202,14 @@ for s,(title,ids,sections) in guides.items():
 
 contact = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else 'Recapito in attesa di conferma.'
 owner = OWNER or 'Identità del gestore in attesa di conferma.'
-identity = f'<p>{owner}, persona fisica con domicilio nella Repubblica di Moldova.</p><p>Contatto pubblico e privacy (GDPR) — {contact}</p>'
+identity = f'<p>Amministratore del sito: {owner}</p><p>Contatto pubblico e privacy (GDPR) — {contact}</p>'
+controller = escape(os.getenv('PRIVACY_CONTROLLER', '').strip())
+controller_info = f'<h2>Titolare del trattamento</h2><p>{controller}</p>' if controller else ''
 legal = {
     'chi-siamo': f'''{identity}<p>AUTO STORE Italia raccoglie idee per la cura dell’auto e per gli spostamenti quotidiani. Organizziamo la selezione per uso, spazio disponibile e compatibilità.</p><h2>Come lavoriamo</h2><p>Le schede riassumono le informazioni disponibili nel catalogo e propongono controlli pratici prima dell’acquisto. Non sono prove su strada o recensioni di acquirenti. Le illustrazioni generate con IA rappresentano il tipo di accessorio. Per riconoscere il modello esatto consulta la scheda del venditore.</p>''',
-    'affiliazione': f'''<p>{notice}</p><p>Il gestore {owner} partecipa al Programma Affiliazione Amazon per Amazon.it. AUTO STORE Italia non è un negozio Amazon.</p><p>I pulsanti “Vedi su Amazon” sono link di affiliazione e aprono Amazon in una nuova scheda. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Il codice affiliato è autostoreital-21. La commissione non comporta un costo aggiuntivo per te. Verifica sempre variante, venditore e condizioni nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Le immagini sono illustrazioni indicative generate con IA. Controlla le fotografie del modello sulla pagina Amazon prima di acquistare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
+    'affiliazione': f'''<p>{notice}</p><p>Il sito gestito da {owner} contiene link di affiliazione ad Amazon.it. AUTO STORE Italia non è un negozio Amazon.</p><p>I pulsanti “Vedi su Amazon” sono link di affiliazione e aprono Amazon in una nuova scheda. Se segui un link e fai un acquisto idoneo, Amazon può riconoscerci una commissione. Il codice affiliato è autostoreital-21. La commissione non comporta un costo aggiuntivo per te. Verifica sempre variante, venditore e condizioni nella pagina di destinazione.</p><h2>Prezzi e ordini</h2><p>La vendita avviene su Amazon.it. I prezzi e le disponibilità possono cambiare. Le immagini sono illustrazioni indicative generate con IA. Controlla le fotografie del modello sulla pagina Amazon prima di acquistare. Per conoscere le condizioni applicabili consulta la pagina dell’offerta al momento dell’acquisto.</p>''',
     'contatti': f'{identity}<p>Scrivi per chiedere una correzione, segnalare un problema o esercitare i tuoi diritti sui dati personali.</p><p>Per una segnalazione indica il titolo della pagina e, se presente, l’ASIN. Per gli ordini rivolgiti al venditore tramite il tuo account Amazon. Non inviare dati di pagamento.</p>',
-    'privacy': f'''<h2>Titolare del trattamento</h2>{identity}
+    'privacy': f'''{controller_info}<h2>Amministrazione e contatti privacy</h2>{identity}
 <h2>Navigazione e ricerca</h2><p>Per mostrare le pagine, {PROVIDER} riceve l’indirizzo IP, la risorsa richiesta e informazioni tecniche del browser. Senza questi dati la pagina non può essere consegnata. La finalità è rendere disponibile il catalogo e proteggerlo da abusi, sulla base del legittimo interesse alla continuità e alla sicurezza del servizio.</p>
 <p>La ricerca nella pagina iniziale avviene nel browser. Dalle altre pagine il testo cercato può apparire nell’URL, nella cronologia e nei log tecnici. Non inserire dati personali nella ricerca.</p>
 <h2>Richieste via email</h2><p>Scrivere è facoltativo. Il titolare usa il tuo indirizzo, il messaggio e gli eventuali allegati per risponderti, sulla base del legittimo interesse a gestire le segnalazioni. Senza un recapito non può risponderti. Per le richieste di esercizio dei diritti la base è l’adempimento degli obblighi di legge applicabili. Evita dati di pagamento e documenti non richiesti.</p>
@@ -212,7 +217,7 @@ legal = {
 <h2>Cookie e preferiti</h2><p>Il codice del sito non imposta cookie pubblicitari o di analisi e non usa Google Analytics o Meta Pixel. Non ci sono newsletter, profilazione o decisioni automatizzate del gestore.</p>
 <p>Quando premi il cuore, il sito salva nel tuo browser gli identificativi degli accessori nella voce auto-store:preferiti di localStorage. Il salvataggio tecnico serve solo a mantenere la lista che hai richiesto, nel legittimo interesse a fornire questa funzione. È facoltativo e non ha scadenza automatica. Puoi togliere un articolo con il cuore o cancellare i dati del sito dal browser per eliminare anche la voce vuota. Se blocchi la memoria locale puoi consultare il catalogo, ma la lista potrebbe non essere conservata.</p>
 <h2>Link di affiliazione Amazon</h2><p>Il catalogo non incorpora script o immagini di Amazon. Quando apri un link affiliato, il browser comunica ad Amazon.it dati tecnici come l’indirizzo IP e l’URL con il codice affiliato del sito. Il browser può anche indicare ad Amazon il dominio di provenienza, senza il percorso della pagina né i termini di ricerca. La lista dei preferiti non viene trasmessa. Amazon può usare cookie e altre tecnologie per attribuire gli acquisti idonei e gestire il proprio servizio. Consulta le informative sulla privacy e sui cookie di Amazon.it e gestisci le preferenze su Amazon. Il gestore può consultare i report di affiliazione per verificare le commissioni. Non gestisce ordini né pagamenti dei clienti.</p>
-<h2>Destinatari e trattamento internazionale</h2><p>{'GitHub' if PROVIDER == 'GitHub Pages' else PROVIDER} fornisce l’hosting e Google (Gmail) gestisce la posta elettronica. Il titolare consulta le comunicazioni nella Repubblica di Moldova, fuori dallo Spazio economico europeo. I fornitori possono trattare dati anche negli Stati Uniti. Per informazioni sulle garanzie applicabili e per richiederne copia puoi scrivere al titolare.</p>
+<h2>Destinatari e trattamento internazionale</h2><p>{'GitHub' if PROVIDER == 'GitHub Pages' else PROVIDER} fornisce l’hosting e Google (Gmail) gestisce la posta elettronica. I fornitori possono trattare dati anche negli Stati Uniti. Per informazioni sulle garanzie applicabili e per richiederne copia puoi scrivere al titolare.</p>
 <h2>I tuoi diritti</h2><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione e, quando prevista, portabilità. Puoi opporti per motivi legati alla tua situazione particolare ai trattamenti basati sul legittimo interesse. Scrivi a {contact}.</p><p>Puoi presentare reclamo all’autorità competente per la protezione dei dati, anche nel luogo di residenza abituale, di lavoro o della presunta violazione, ove previsto dal GDPR. In Italia puoi rivolgerti al Garante per la protezione dei dati personali e in Moldova al Centrul Național pentru Protecția Datelor cu Caracter Personal.</p>''',
     'note-legali':f'<h2>Gestore del sito</h2>{identity}<h2>Contenuti e responsabilità</h2><p>AUTO STORE Italia è un sito editoriale indipendente finanziato tramite link di affiliazione. Non vende direttamente prodotti. I marchi citati appartengono ai rispettivi titolari. Questo sito non gestisce pagamenti, spedizioni o resi. Per accessori di sicurezza, la presenza nel catalogo non attesta omologazione, conformità o idoneità per una specifica vettura. Le indicazioni generali non sostituiscono il manuale del veicolo o le istruzioni del produttore. Per installazione, uso e sicurezza verifica la documentazione della variante acquistata.</p>'
 }
@@ -229,7 +234,7 @@ files.update('assets/'+name for name in ['app.js','style.css','mark.svg','lago.w
 with zipfile.ZipFile('preview.zip','w',zipfile.ZIP_DEFLATED) as z:
     for filename in sorted(files):
         z.write(filename)
-print('Verificare prima del lancio: regime della persona fisica, indirizzo, hosting commerciale, trasferimenti e rappresentante UE.')
+print('Verificare prima del lancio: regime fiscale e forma giuridica, indirizzo, hosting commerciale, trasferimenti e rappresentante UE.')
 print(len(pages),'pages, preview.zip for review only.', BASE)
 if not HOST_INFO:
     print("Missing HOST_PRIVACY. Complete hosting information before publication.")
