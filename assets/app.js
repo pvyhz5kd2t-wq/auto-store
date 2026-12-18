@@ -87,47 +87,17 @@ if (mode === 'home') {
 if (section) render();
 if (mode === 'home' && input.value) $('#catalogo').scrollIntoView();
 
-// One native dialog for the visible selection. No per-open event listeners.
+// The thumbnail and full-size WebP are two resolutions of one illustration.
 const dialog = $('dialog');
-let gallery, index, start;
-function show(offset) {
-  index = (index + offset + gallery.length) % gallery.length;
-  const image = $('img',dialog);
-  image.src = gallery[index].src;
-  image.alt = gallery[index].alt;
-  $('p',dialog).textContent = image.alt;
-  $('span',dialog).textContent = (index + 1) + ' / ' + gallery.length;
-  const thumbs = all('.thumbs button');
-  thumbs.forEach((thumb,i) => thumb.setAttribute('aria-current',String(i===index)));
-  if (dialog.open) thumbs[index].scrollIntoView({block:'nearest',inline:'nearest'});
-  $('div',dialog).hidden = gallery.length < 2;
-}
 for (const button of all('.zoom')) button.onclick = () => {
-  gallery = all('.zoom img').filter(img => !img.closest('[hidden]'));
-  index = gallery.indexOf($('img',button));
-  $('.thumbs').replaceChildren(...gallery.map((image,i) => {
-    const thumb = document.createElement('button');
-    thumb.setAttribute('aria-label',image.alt);
-    const preview = new Image();
-    preview.alt = '';
-    preview.src = image.src.replace('.webp','-small.webp');
-    thumb.append(preview);
-    thumb.onclick = () => show(i-index);
-    return thumb;
-  }));
+  const selected = $('img', button);
+  const image = new Image(330, 330);
+  image.alt = selected.alt;
+  image.src = selected.src;
+  $('img', dialog).replaceWith(image);
+  $('p', dialog).textContent = selected.alt;
   dialog.showModal();
-  show(0);
+  dialog.scrollTop = 0;
 };
-$('.close').onclick = () => dialog.close();
-dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-$('div button:first-child',dialog).onclick = () => show(-1);
-$('div button:last-child',dialog).onclick = () => show(1);
-dialog.onkeydown = e => {
-  if (e.key === 'ArrowRight') show(1);
-  if (e.key === 'ArrowLeft') show(-1);
-};
-dialog.ontouchstart = e => { start = e.touches[0].clientX; };
-dialog.ontouchend = e => {
-  const delta = e.changedTouches[0].clientX - start;
-  if (Math.abs(delta) > 45) show(delta > 0 ? -1 : 1);
-};
+$('.close', dialog).onclick = () => dialog.close();
+dialog.onclick = event => { if (event.target === dialog) dialog.close(); };

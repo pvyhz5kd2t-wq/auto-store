@@ -127,10 +127,10 @@ def check_site(root):
             btn.tap()
             img=p.locator('dialog > img')
             assert img.get_attribute('src').endswith(btn.locator('img').get_attribute('src').split('/')[-1])
-            assert p.locator('.thumbs button').count()==28
+            assert p.locator('dialog button').count()==1 and p.is_visible('dialog .close')
             original=img.get_attribute('src')
             p.keyboard.press('ArrowRight')
-            assert img.get_attribute('src')!=original
+            assert img.get_attribute('src')==original
             p.evaluate('''()=>{
               const el=document.querySelector('dialog');
               for(const [type,x] of [['touchstart',10],['touchend',190]]){
@@ -139,8 +139,6 @@ def check_site(root):
               }
             }''')
             assert img.get_attribute('src')==original
-            p.locator('.thumbs button').last.click()
-            assert p.locator('.thumbs [aria-current=true]').get_attribute('aria-label')==img.get_attribute('alt')
             p.keyboard.press('Escape')
             assert not p.is_visible('dialog')
         p.locator('.save').first.tap()

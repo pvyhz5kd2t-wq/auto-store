@@ -105,7 +105,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:locale" content="it_IT">
 {'<meta name="robots" content="noindex,follow">' if route=='preferiti/' else ''}
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102343">
-<link rel="stylesheet" href="@/assets/style.css"><script defer src="@/assets/app.js"></script>
+<link rel="stylesheet" href="@/assets/style.css?v=gallery2"><script defer src="@/assets/app.js?v=gallery2"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><a class="skip" href="#main">Vai al contenuto</a>
 <header><div class="wrap bar">{logo}
@@ -116,7 +116,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <p>{notice}</p><nav aria-label="Categorie del catalogo">{catnav}</nav><nav aria-label="Informazioni">{nav}</nav><small>© 2026 AUTO STORE Italia</small></div></footer>
 <dialog aria-label="Galleria"><button class="close" aria-label="Chiudi">×</button>
 <img src="@/assets/mark.svg" alt="" width="330" height="330"><p aria-live="polite"></p>
-<div><button aria-label="Precedente">←</button><span></span><button aria-label="Successiva">→</button></div><nav class="thumbs" aria-label="Seleziona illustrazione"></nav></dialog>
+</dialog>
 <p id="status" role="status"></p>
 </body></html>'''.replace('@/', root))
 

@@ -26,7 +26,7 @@ Il test usa Chromium nel PATH e Playwright Python (verificato con 1.62.0). Per i
 
 Gli ID sono stabili. Il catalogo contiene 28 schede, di cui 25 con collegamento commerciale attivo. Prima di aggiungere una voce, completare i campi editoriali, la categoria, almeno una guida collegata e i due WebP (330 e 196 px). Verificare il tag e la destinazione con gli strumenti ufficiali. Sono ammessi solo link diretti Amazon.it con ASIN e tag corrispondenti.
 
-Gli originali PNG e JPEG alla radice non hanno una licenza documentata. Non includerli nella distribuzione. Il campo photos conserva la corrispondenza storica senza il duplicato FURNITURE_5.PNG. Le illustrazioni generiche e la scena del lago sono state generate con IA per questo progetto. Il visualizzatore confronta accessori diversi e non offre viste fotografiche del medesimo modello. Per eventuali foto autorizzate verificare anche i diritti di ridimensionamento, le regole di hosting e l’esatta variante. Non copiare materiali dalle pagine Amazon.
+Gli originali PNG e JPEG alla radice non hanno una licenza documentata. Non includerli nella distribuzione. Il campo photos conserva la corrispondenza storica senza il duplicato FURNITURE_5.PNG. Le illustrazioni generiche e la scena del lago sono state generate con IA per questo progetto. Il visualizzatore ingrandisce solo l’illustrazione del prodotto selezionato. Per eventuali foto autorizzate verificare anche i diritti di ridimensionamento, le regole di hosting e l’esatta variante. Non copiare materiali dalle pagine Amazon.
 
 ## Prima della pubblicazione
 
