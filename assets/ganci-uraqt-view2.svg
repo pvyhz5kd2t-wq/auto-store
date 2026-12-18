@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" stroke-linejoin="round" stroke-linecap="round">
+<title>Illustrazione generata indicativa · Ganci poggiatesta URAQT · Vista obliqua</title>
+<defs><linearGradient id="ice" x2="0.8" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#aedaff"/></linearGradient><linearGradient id="navy" x2="0.8" y2="1"><stop stop-color="#526883"/><stop offset="1" stop-color="#152c50"/></linearGradient><linearGradient id="denim" x2="0.8" y2="1"><stop stop-color="#499fff"/><stop offset="1" stop-color="#2361d6"/></linearGradient><clipPath id="lens"><circle cx="200" cy="160" r="140"/></clipPath></defs>
+<rect width="400" height="320" rx="22" fill="#f2f7ff"/>
+<ellipse cx="200" cy="263" rx="118" ry="14" fill="#dae6f7" stroke="none" stroke-width="4"/><g transform="translate(200 160) skewY(-10) scale(.95 .93) translate(-200 -160)"><path d="M166 132C108 57 248 27 220 126L193 206C178 253 265 267 267 200" fill="none" stroke="#152c50" stroke-width="33"/><path d="M165 124C123 60 239 40 214 122L188 204C178 246 250 260 259 211" fill="none" stroke="#526883" stroke-width="9"/></g>
+</svg>

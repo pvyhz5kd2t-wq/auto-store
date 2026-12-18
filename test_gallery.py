@@ -20,8 +20,8 @@ def check_gallery(page):
         };
         return d && d.scrollWidth <= d.clientWidth && inside(d) &&
             inside(d.querySelector('.close')) && inside(d.querySelector('img')) &&
-            d.querySelectorAll('button').length === 1 &&
-            d.querySelector('img').src === document.querySelector('.zoom img').src;
+            [...d.querySelectorAll('button')].every(inside) &&
+            d.querySelectorAll('button').length === 3;
     }"""), (page.url, page.viewport_size)
 
 
@@ -37,6 +37,34 @@ def run():
             page.goto(base + 'prodotti/' + item['id'] + '/')
             page.locator('.zoom').first.tap()
             assert page.locator('dialog img').get_attribute('src').endswith('/'+item['id']+'.webp')
+            def verify(n):
+                suffix = '.webp' if n == 1 else f'-view{n}.svg'
+                image = page.locator('dialog img')
+                assert image.get_attribute('src').endswith('/'+item['id']+suffix)
+                assert page.locator('dialog output').inner_text() == f'{n}/4'
+                assert item['title'] in image.get_attribute('alt')
+                check_gallery(page)
+
+            verify(1)
+            for n in [2,3,4,1]:
+                page.locator('dialog .next').tap()
+                verify(n)
+            page.locator('dialog .prev').tap()
+            verify(4)
+            for dx,n in [(-100,1),(100,4)]:
+                page.locator('dialog img').evaluate("""(el, dx) => {
+                    for (const [name,x] of [['touchstart',150],['touchend',150+dx]]) {
+                        const e = new Event(name,{bubbles:true,cancelable:true});
+                        e.touches = e.changedTouches = [{clientX:x,clientY:80}];
+                        el.dispatchEvent(e);
+                    }
+                }""", dx)
+                verify(n)
+            page.touchscreen.tap(4,4)
+            assert not page.is_visible('dialog')
+            page.locator('.zoom').first.tap()
+            verify(1)
+            page.locator('dialog .prev').tap()
             for width, height in [(320,568),(375,667),(390,844),(430,932),(844,390),(568,320),(768,1024),(1366,768)]:
                 page.set_viewport_size(dict(width=width, height=height))
                 page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')

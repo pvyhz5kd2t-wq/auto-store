@@ -66,6 +66,10 @@ def icon(name):
     return f'<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="{icons[name]}"/></svg>'
 
 files = set()
+gallery = json.loads(Path('source/gallery.json').read_text())
+if set(gallery) != set(products) or any(len(v) != 3 for v in gallery.values()):
+    raise ValueError('Expected three schematic views per product')
+files.update(f'assets/{key}-view{i}.svg' for key in gallery for i in range(2, 5))
 pages = []
 def write(path, data):
     f = Path(path)
@@ -105,7 +109,7 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:locale" content="it_IT">
 {'<meta name="robots" content="noindex,follow">' if route=='preferiti/' else ''}
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#102343">
-<link rel="stylesheet" href="@/assets/style.css?v=gallery2"><script defer src="@/assets/app.js?v=gallery2"></script>
+<link rel="stylesheet" href="@/assets/style.css?v=gallery3"><script defer src="@/assets/app.js?v=gallery3"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>
 <body id="top"><a class="skip" href="#main">Vai al contenuto</a>
 <header><div class="wrap bar">{logo}
@@ -114,8 +118,11 @@ def page(route, title, desc, body, kind='WebPage', listed=None):
 <main class="wrap" id="main">{header}{body}</main>
 <footer><div class="wrap"><a class="up" href="#top">Torna su ↑</a>{logo}
 <p>{notice}</p><nav aria-label="Categorie del catalogo">{catnav}</nav><nav aria-label="Informazioni">{nav}</nav><small>© 2026 AUTO STORE Italia</small></div></footer>
-<dialog aria-label="Galleria"><button class="close" aria-label="Chiudi">×</button>
-<img src="@/assets/mark.svg" alt="" width="330" height="330"><p aria-live="polite"></p>
+<dialog aria-label="Galleria del prodotto">
+<div class="gallery-top"><strong>Illustrazioni generate · indicative</strong><button class="close" aria-label="Chiudi" autofocus>×</button></div>
+<img src="@/assets/mark.svg" alt="" width="400" height="320" draggable="false">
+<div class="gallery-controls"><button class="prev" aria-label="Immagine precedente">←</button><output aria-live="polite"></output><button class="next" aria-label="Immagine successiva">→</button></div>
+<p class="gallery-caption"></p>
 </dialog>
 <p id="status" role="status"></p>
 </body></html>'''.replace('@/', root))
@@ -135,9 +142,11 @@ def amazon(p, detail=False):
 
 def media(p, detail=False):
     alt = escape(p.get('alt',p['title']))
+    views = ' '.join(f'@/assets/{p["id"]}-view{i}.svg' for i in range(2, 5))
+    captions = escape(json.dumps(['Panoramica', *gallery[p['id']]], ensure_ascii=False))
     priority = 'loading="eager" fetchpriority="high"' if detail else 'loading="lazy"'
     variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 330w" sizes="(max-width:540px) 32vw, 205px" """
-    return f'''<div class="media"><button class="zoom" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {alt}"></button>
+    return f'''<div class="media"><button class="zoom" data-views="{views}" data-captions="{captions}" data-title="{escape(p['title'])}" aria-haspopup="dialog" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione indicativa, {alt}"></button>
 <button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
 
 def card(k):

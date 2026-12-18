@@ -127,15 +127,15 @@ def check_site(root):
             btn.tap()
             img=p.locator('dialog > img')
             assert img.get_attribute('src').endswith(btn.locator('img').get_attribute('src').split('/')[-1])
-            assert p.locator('dialog button').count()==1 and p.is_visible('dialog .close')
+            assert p.locator('dialog button').count()==3 and p.is_visible('dialog .close')
             original=img.get_attribute('src')
             p.keyboard.press('ArrowRight')
-            assert img.get_attribute('src')==original
+            assert img.get_attribute('src').endswith('-view2.svg')
             p.evaluate('''()=>{
-              const el=document.querySelector('dialog');
+              const el=document.querySelector('dialog img');
               for(const [type,x] of [['touchstart',10],['touchend',190]]){
                 const t=new Touch({identifier:1,target:el,clientX:x});
-                el.dispatchEvent(new TouchEvent(type,{touches:[t],changedTouches:[t]}));
+                el.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:[t],changedTouches:[t]}));
               }
             }''')
             assert img.get_attribute('src')==original

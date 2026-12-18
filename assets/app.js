@@ -87,17 +87,62 @@ if (mode === 'home') {
 if (section) render();
 if (mode === 'home' && input.value) $('#catalogo').scrollIntoView();
 
-// The thumbnail and full-size WebP are two resolutions of one illustration.
+// Each trigger owns its complete list, independent of filters and adjacent cards.
 const dialog = $('dialog');
-for (const button of all('.zoom')) button.onclick = () => {
-  const selected = $('img', button);
-  const image = new Image(330, 330);
-  image.alt = selected.alt;
-  image.src = selected.src;
+let slides = [], current = 0, touchStart;
+function showSlide(index) {
+  current = (index + slides.length) % slides.length;
+  const {src, caption} = slides[current];
+  const image = new Image(400, 320);
+  image.draggable = false;
+  image.alt = 'Illustrazione generata indicativa: ' + caption;
+  image.src = src;
   $('img', dialog).replaceWith(image);
-  $('p', dialog).textContent = selected.alt;
+  $('output', dialog).textContent = (current + 1) + '/' + slides.length;
+  $('.gallery-caption', dialog).textContent = caption;
+}
+for (const button of all('.zoom')) button.onclick = () => {
+  const captions = JSON.parse(button.dataset.captions);
+  slides = [$('img', button).src, ...button.dataset.views.split(' ')].map((src, i) => ({
+    src, caption: button.dataset.title + ' · ' + captions[i]
+  }));
+  touchStart = null;
+  showSlide(0);
   dialog.showModal();
   dialog.scrollTop = 0;
 };
-$('.close', dialog).onclick = () => dialog.close();
-dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+const closeButton = $('.close', dialog);
+closeButton.onclick = () => dialog.close();
+// A browser may suppress its compatibility click after a swipe.
+closeButton.ontouchend = event => {
+  if (event.touches.length || event.changedTouches.length !== 1) return;
+  const point = event.changedTouches[0];
+  if (document.elementFromPoint(point.clientX, point.clientY) === closeButton) {
+    event.preventDefault();
+    dialog.close();
+  }
+};
+$('.prev', dialog).onclick = () => showSlide(current - 1);
+$('.next', dialog).onclick = () => showSlide(current + 1);
+dialog.onclick = event => {
+  if (!event.target.closest('button, img')) dialog.close();
+};
+dialog.onkeydown = event => {
+  if (event.key === 'ArrowRight') showSlide(current + 1);
+  if (event.key === 'ArrowLeft') showSlide(current - 1);
+};
+dialog.ontouchstart = event => {
+  touchStart = event.touches.length === 1 && event.target.matches('img') ? event.touches[0] : null;
+};
+dialog.ontouchcancel = () => { touchStart = null; };
+dialog.ontouchend = event => {
+  if (!touchStart) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - touchStart.clientX;
+  const dy = end.clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    event.preventDefault();
+    showSlide(current + (dx < 0 ? 1 : -1));
+  }
+};
