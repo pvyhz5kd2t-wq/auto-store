@@ -142,7 +142,7 @@ def media(p, detail=False):
     views = ' '.join(f'@/assets/{p["id"]}-view{i}.webp' for i in range(2, 5))
     captions = escape(json.dumps(['Panoramica', 'Altra prospettiva', 'Dettaglio', 'Esempio d’uso'], ensure_ascii=False))
     priority = 'loading="eager" fetchpriority="high"' if detail else 'loading="lazy"'
-    variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 600w" sizes="(max-width:540px) 32vw, 205px" """
+    variants = '' if detail else f"""srcset="@/assets/{p['id']}-small.webp 196w, @/assets/{p['id']}.webp 1080w" sizes="(max-width:540px) 32vw, 205px" """
     return f'''<div class="media"><button class="zoom" data-views="{views}" data-captions="{captions}" data-title="{escape(p['title'])}" aria-haspopup="dialog" aria-label="Ingrandisci illustrazione di {p['title']}"><img {variants}{priority} src="@/assets/{p['id']}.webp" width="330" height="330" alt="Illustrazione generata con IA, {alt}"></button>
 <button class="save" aria-label="Salva {p['title']}" aria-pressed="false">{icon('heart')}</button></div>'''
 

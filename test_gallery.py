@@ -1,4 +1,5 @@
 """Run after pages_build.py with Playwright WebKit installed."""
+import hashlib
 import json
 import threading
 from functools import partial
@@ -33,6 +34,14 @@ def run():
         page = browser.new_page(**pw.devices['iPhone 13'])
         page.set_default_timeout(5000)
         items = json.loads(Path('source/catalog.json').read_text())
+        fingerprints = set()
+        for item in items:
+            for suffix in ('', '-view2', '-view3', '-view4'):
+                asset = Path('dist/assets') / (item['id'] + suffix + '.webp')
+                digest = hashlib.sha256(asset.read_bytes()).digest()
+                assert digest not in fingerprints, asset
+                fingerprints.add(digest)
+        assert len(fingerprints) == 112
         for item in items:
             page.goto(base + 'prodotti/' + item['id'] + '/')
             page.locator('.zoom').first.tap()
@@ -40,10 +49,12 @@ def run():
             def verify(n):
                 suffix = '.webp' if n == 1 else f'-view{n}.webp'
                 image = page.locator('dialog img')
+                assert image.count() == 1 and image.is_visible()
                 assert image.get_attribute('src').endswith('/'+item['id']+suffix)
                 assert page.locator('dialog output').inner_text() == f'{n}/4'
                 assert item['title'] in image.get_attribute('alt')
                 check_gallery(page)
+                assert image.evaluate("(el) => el.naturalWidth >= 600 && el.naturalHeight === el.naturalWidth")
 
             verify(1)
             for n in [2,3,4,1]:
@@ -51,7 +62,7 @@ def run():
                 verify(n)
             page.locator('dialog .prev').tap()
             verify(4)
-            for dx,n in [(-100,1),(100,4)]:
+            for dx,n in [(-100,1),(-100,2),(-100,3),(-100,4),(100,3),(100,2),(100,1),(100,4)]:
                 page.locator('dialog img').evaluate("""(el, dx) => {
                     for (const [name,x] of [['touchstart',150],['touchend',150+dx]]) {
                         const e = new Event(name,{bubbles:true,cancelable:true});
