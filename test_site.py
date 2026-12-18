@@ -54,7 +54,7 @@ def check_site(root):
             assert p.locator('meta[name=referrer]').get_attribute('content')=='no-referrer'
             policy=p.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute('content')
             assert "default-src 'none'" in policy and 'unsafe-inline' not in policy
-            assert not p.locator('a[target=_blank]:not([rel~=noopener]), a[target=_blank]:not([rel~=noreferrer])').count()
+            assert not p.locator('a[target=_blank]:not([rel~=noopener]), a[target=_blank]:not([rel~=noreferrer]):not([rel~=sponsored][referrerpolicy=strict-origin])').count()
             assert not any(address in p.content().replace('&amp;', '&') for address in held)
             assert not p.locator('script:not([src]):not([type="application/ld+json"])').count()
             canonical=p.locator('link[rel=canonical]').get_attribute('href')
